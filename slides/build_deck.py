@@ -547,8 +547,8 @@ def build():
          % (ty["hand_features"]["top1"] * 100, ty["structural_embedding"]["top1"] * 100, ty["hand_weight"],
             ty["held_out"]["top1"] * 100, ty["held_out"]["top3"] * 100, ty["held_out"]["rings"]),
          {"size": 12, "bold": True, "space_after": 6}),
-        ("Fan-in chains are still the weak pattern: they look like a dormant burst until you know which "
-         "account the money reached first. That is printed on the metrics screen, not smoothed over.",
+        ("The same embedding as a detector feature was tried and dropped: ablation F1 0.960 with it, "
+         "0.963 without. Fan-in chains remain the weak pattern at 20 of 50, printed on the metrics screen.",
          {"size": 11.5, "color": INK2}),
     ])
     card(s, 6.8, 1.95, 5.8, 3.1)
