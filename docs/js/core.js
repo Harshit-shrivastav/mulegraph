@@ -30,7 +30,7 @@
   App.bandLabel = (s, thr) => (s >= thr ? "flagged" : s >= 0.55 * thr ? "watchlist" : "clean");
 
   /* ---------------------------------------------------------------- routing */
-  const views = ["network", "account", "metrics"];
+  const views = ["network", "account", "cases", "ledger", "metrics"];
   App.show = function (view) {
     views.forEach((v) => {
       document.getElementById("view-" + v).classList.toggle("on", v === view);
@@ -38,6 +38,8 @@
     });
     if (view === "network" && App.renderNetwork) App.renderNetwork();
     if (view === "account" && App.renderAccount) App.renderAccount();
+    if (view === "cases" && App.renderCases) App.renderCases();
+    if (view === "ledger" && App.renderLedger) App.renderLedger();
     if (view === "metrics" && App.renderMetrics) App.renderMetrics();
     window.scrollTo(0, 0);
   };

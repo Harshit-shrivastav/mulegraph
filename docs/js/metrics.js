@@ -44,6 +44,53 @@
     }).join("");
   }
 
+  function temporalBlock() {
+    const t = M.temporal;
+    if (!t) return "<p class='hint'>No temporal run in this build.</p>";
+    const row = (label, a, b, fmt) => "<tr><td>" + label + "</td><td class='num'>" + fmt(a) +
+      "</td><td class='num'>" + fmt(b) + "</td></tr>";
+    return "<p class='hint' style='margin:0 0 10px'>Static scores one 90-day window. Combined takes the higher of " +
+      "that and the peak trailing-30-day score at checkpoints " + t.checkpoints.join(" / ") + ". " +
+      "Both thresholds are calibrated on seeds 1-3.</p>" +
+      "<table><thead><tr><th>Metric</th><th class='num'>Static</th><th class='num'>Combined</th></tr></thead><tbody>" +
+      row("Precision", t.static.precision, t.combined.precision, (x) => App.pct(x)) +
+      row("Recall", t.static.recall, t.combined.recall, (x) => App.pct(x)) +
+      row("F1", t.static.f1, t.combined.f1, (x) => x.toFixed(3)) +
+      row("Average precision", t.static.ap, t.combined.ap, (x) => x.toFixed(3)) +
+      row("Rings detected (of 18)", t.static.rings_detected, t.combined.rings_detected, (x) => x.toFixed(1)) +
+      row("Sleeper accounts caught", t.sleepers.static, t.sleepers.combined, (x) => x + " / " + t.sleepers.total) +
+      "</tbody></table>" +
+      "<p class='hint' style='margin:10px 0 0'>The temporal channel buys " +
+      (t.sleepers.combined - t.sleepers.static) + " sleeper accounts and about " +
+      (t.combined.rings_detected - t.static.rings_detected).toFixed(1) +
+      " rings, and costs " + (100 * (t.static.precision - t.combined.precision)).toFixed(1) +
+      " points of precision. It is a wash on F1 and slightly worse on AP, which is why both columns are on the screen.</p>";
+  }
+
+  function typologyBlock() {
+    const t = D.typology;
+    if (!t) return "<p class='hint'>No typology run in this build.</p>";
+    const h = t.held_out;
+    const rows = Object.entries(h.per_pattern).map(([k, v]) => {
+      const wrong = (h.most_confused_with[k] || "").replace(/_/g, " ");
+      return "<tr><td>" + k.replace(/_/g, " ") +
+        "<div class='hint' style='font-size:11px'>" + (v.correct < v.rings ? "often read as " + wrong : "clean") +
+        "</div></td><td class='num'>" + v.correct + " / " + v.rings + "</td></tr>";
+    }).join("");
+    return "<p class='hint' style='margin:0 0 10px'>Each cluster is matched to stored typology prototypes by cosine " +
+      "similarity of its behavioural vector. Measured on every planted ring in the held-out seeds, including rings " +
+      "the detector missed.</p>" +
+      "<div style='display:flex; gap:22px; margin-bottom:10px'><div><div class='lbl hint'>top-1</div>" +
+      "<div style='font-size:26px; font-weight:700'>" + App.pct(h.top1, 1) + "</div></div>" +
+      "<div><div class='lbl hint'>top-3</div><div style='font-size:26px; font-weight:700'>" + App.pct(h.top3, 1) +
+      "</div></div><div><div class='lbl hint'>rings</div><div style='font-size:26px; font-weight:700'>" + h.rings +
+      "</div></div></div>" +
+      "<table class='tight'><thead><tr><th>Typology</th><th class='num'>Correct</th></tr></thead><tbody>" +
+      rows + "</tbody></table>" +
+      "<p class='hint' style='margin:10px 0 0'>Chains and cross-bank layering rings genuinely look alike; they differ " +
+      "mainly in hold time, which the vector captures weakly. That is the next feature to add, not a claim to fix today.</p>";
+  }
+
   function failureNotes(row) {
     const f = M.failure;
     const notes = [];
@@ -126,6 +173,8 @@
     document.getElementById("prcurve").innerHTML = prCurve();
     document.getElementById("patterns").innerHTML = patterns(row);
     document.getElementById("failure").innerHTML = failureNotes(row);
+    document.getElementById("temporal").innerHTML = temporalBlock();
+    document.getElementById("typology").innerHTML = typologyBlock();
     document.getElementById("heldout").innerHTML = heldOut();
     document.getElementById("mthr-hint").innerHTML =
       "threshold <b>" + thr.toFixed(2) + "</b> \u00b7 " + (row.tp + row.fp) + " alerts across " +

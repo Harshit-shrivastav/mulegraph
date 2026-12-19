@@ -95,7 +95,9 @@
       "<span class='score-val'>" + App.score(a.score) + "</span>" +
       "<span class='band " + band + "'>" + App.bandLabel(a.score, thr) + "</span></div>" +
       "<div class='hint' style='margin-top:6px'>Risk index 0-100 \u00b7 threshold " + thr.toFixed(2) +
-      " \u00b7 model score " + App.score(a.base_score) + " before network lift</div>" +
+      " \u00b7 static 90-day score " + App.score(a.static_score) +
+      (a.temporal_day ? " \u00b7 peak 30-day score " + App.score(a.temporal_score) + " at day " + a.temporal_day : "") +
+      "</div>" +
       "</div>" +
       "<div class='kv'><span>Account</span><b class='mono'>" + a.id + "</b></div>" +
       "<div class='kv'><span>Bank</span><b>" + a.bank + "</b></div>" +
@@ -110,7 +112,28 @@
       (r.median_hold_min == null ? "-" : r.median_hold_min + " min") + "</b></div>" +
       "<div class='kv'><span>Active days</span><b>" + r.active_days + " of " + D.meta.window_days + "</b></div>" +
       "<div class='kv'><span>Neighbour risk</span><b>" + App.pct(a.neighbor_risk, 0) + "</b></div>" +
-      "<div class='truth'>" + truth + "</div>";
+      "<div class='truth'>" + truth + "</div>" +
+      clusterLine(a);
+  }
+
+  function clusterLine(a) {
+    const clusters = D.clusters || [];
+    const i = D.accounts.indexOf(a);
+    const c = clusters.find((cl) => cl.members.indexOf(i) >= 0);
+    if (!c || !c.typology || !c.typology.length) {
+      if (a.temporal_score > a.static_score + 0.02) {
+        return "<div class='truth' style='margin-top:8px'>No graph cluster: caught by the 30-day window model alone" +
+          " (peak " + App.score(a.temporal_score) + " at day " + a.temporal_day + ", above the 90-day score of " +
+          App.score(a.static_score) + ").</div>";
+      }
+      return "";
+    }
+    const top = c.typology[0];
+    return "<div class='truth' style='margin-top:8px'>Detected cluster <b>" + c.id + "</b> (" + c.size +
+      " accounts) \u00b7 typology match: <b>" + top.pattern.replace(/_/g, " ") + "</b> " +
+      top.similarity.toFixed(2) + " similarity" +
+      (c.typology[1] ? " \u00b7 next: " + c.typology[1].pattern.replace(/_/g, " ") + " " + c.typology[1].similarity.toFixed(2) : "") +
+      "</div>";
   }
 
   function reasons(a) {
