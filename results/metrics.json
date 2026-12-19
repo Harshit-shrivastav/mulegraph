@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "seed": 4,
+    "generated_at": "2026-12-19T05:21:47Z",
+    "window_days": 90,
+    "banks": [
+      "Aranya Bank",
+      "Bharat Commercial Bank",
+      "Coromandel Bank",
+      "Deccan Trust",
+      "Eastern Union Bank",
+      "Fenwick Bank"
+    ],
+    "n_accounts": 1034,
+    "n_txns": 27319,
+    "n_rings": 18,
+    "n_planted": 61,
+    "alpha": 0.7,
+    "threshold": 0.6704,
+    "calib_seeds": [
+      1,
+      2,
+      3
+    ],
+    "eval_seeds": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "channels": [
+      "UPI",
+      "IMPS",
+      "NEFT",
+      "RTGS"
+    ],
+    "reporting_threshold": 50000
+  },
+  "held_out": {
+    "seeds": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "precision": {
+      "mean": 0.961,
+      "min": 0.924,
+      "max": 0.985
+    },
+    "recall": {
+      "mean": 0.96,
+      "min": 0.934,
+      "max": 0.986
+    },
+    "f1": {
+      "mean": 0.96,
+      "min": 0.944,
+      "max": 0.979
+    },
+    "fpr": {
+      "mean": 0.003,
+      "min": 0.001,
+      "max": 0.005
+    },
+    "alerts_per_10k": {
+      "mean": 60.286,
+      "min": 52.6,
+      "max": 68.1
+    },
+    "rings_detected": {
+      "mean": 17.0,
+      "min": 16,
+      "max": 18
+    },
+    "rings_fully_traced": {
+      "mean": 16.429,
+      "min": 16,
+      "max": 17
+    },
+    "ap_mean": 0.9902,
+    "per_seed": [
+      {
+        "threshold": 0.6704,
+        "tp": 57,
+        "fp": 1,
+        "fn": 4,
+        "tn": 972,
+        "precision": 0.9828,
+        "recall": 0.9344,
+        "f1": 0.958,
+        "fpr": 0.001,
+        "alerts_per_10k": 56.1,
+        "rings_detected": 16,
+        "rings_total": 18,
+        "rings_fully_traced": 16,
+        "pattern_recall": {
+          "chain": {
+            "caught": 8,
+            "planted": 8,
+            "recall": 1.0
+          },
+          "cross_bank_layering": {
+            "caught": 9,
+            "planted": 9,
+            "recall": 1.0
+          },
+          "cycle": {
+            "caught": 7,
+            "planted": 7,
+            "recall": 1.0
+          },
+          "dormant_burst": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_in_chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_out_cashout": {
+            "caught": 2,
+            "planted": 2,
+            "recall": 1.0
+          },
+          "sleeper": {
+            "caught": 1,
+            "planted": 3,
+            "recall": 0.333
+          },
+          "small_chain": {
+            "caught": 2,
+            "planted": 4,
+            "recall": 0.5
+          },
+          "structuring": {
+            "caught": 16,
+            "planted": 16,
+            "recall": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.6704,
+        "tp": 58,
+        "fp": 2,
+        "fn": 2,
+        "tn": 971,
+        "precision": 0.9667,
+        "recall": 0.9667,
+        "f1": 0.9667,
+        "fpr": 0.0021,
+        "alerts_per_10k": 58.1,
+        "rings_detected": 17,
+        "rings_total": 18,
+        "rings_fully_traced": 17,
+        "pattern_recall": {
+          "chain": {
+            "caught": 7,
+            "planted": 7,
+            "recall": 1.0
+          },
+          "cross_bank_layering": {
+            "caught": 10,
+            "planted": 10,
+            "recall": 1.0
+          },
+          "cycle": {
+            "caught": 8,
+            "planted": 8,
+            "recall": 1.0
+          },
+          "dormant_burst": {
+            "caught": 5,
+            "planted": 5,
+            "recall": 1.0
+          },
+          "fan_in_chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_out_cashout": {
+            "caught": 2,
+            "planted": 2,
+            "recall": 1.0
+          },
+          "sleeper": {
+            "caught": 1,
+            "planted": 3,
+            "recall": 0.333
+          },
+          "small_chain": {
+            "caught": 4,
+            "planted": 4,
+            "recall": 1.0
+          },
+          "structuring": {
+            "caught": 15,
+            "planted": 15,
+            "recall": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.6704,
+        "tp": 60,
+        "fp": 3,
+        "fn": 3,
+        "tn": 970,
+        "precision": 0.9524,
+        "recall": 0.9524,
+        "f1": 0.9524,
+        "fpr": 0.0031,
+        "alerts_per_10k": 60.8,
+        "rings_detected": 17,
+        "rings_total": 18,
+        "rings_fully_traced": 16,
+        "pattern_recall": {
+          "chain": {
+            "caught": 8,
+            "planted": 8,
+            "recall": 1.0
+          },
+          "cross_bank_layering": {
+            "caught": 11,
+            "planted": 11,
+            "recall": 1.0
+          },
+          "cycle": {
+            "caught": 8,
+            "planted": 8,
+            "recall": 1.0
+          },
+          "dormant_burst": {
+            "caught": 4,
+            "planted": 4,
+            "recall": 1.0
+          },
+          "fan_in_chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_out_cashout": {
+            "caught": 2,
+            "planted": 2,
+            "recall": 1.0
+          },
+          "sleeper": {
+            "caught": 2,
+            "planted": 4,
+            "recall": 0.5
+          },
+          "small_chain": {
+            "caught": 3,
+            "planted": 4,
+            "recall": 0.75
+          },
+          "structuring": {
+            "caught": 16,
+            "planted": 16,
+            "recall": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.6704,
+        "tp": 64,
+        "fp": 1,
+        "fn": 3,
+        "tn": 972,
+        "precision": 0.9846,
+        "recall": 0.9552,
+        "f1": 0.9697,
+        "fpr": 0.001,
+        "alerts_per_10k": 62.5,
+        "rings_detected": 17,
+        "rings_total": 18,
+        "rings_fully_traced": 16,
+        "pattern_recall": {
+          "chain": {
+            "caught": 10,
+            "planted": 10,
+            "recall": 1.0
+          },
+          "cross_bank_layering": {
+            "caught": 10,
+            "planted": 10,
+            "recall": 1.0
+          },
+          "cycle": {
+            "caught": 7,
+            "planted": 7,
+            "recall": 1.0
+          },
+          "dormant_burst": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_in_chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_out_cashout": {
+            "caught": 2,
+            "planted": 2,
+            "recall": 1.0
+          },
+          "sleeper": {
+            "caught": 1,
+            "planted": 4,
+            "recall": 0.25
+          },
+          "small_chain": {
+            "caught": 4,
+            "planted": 4,
+            "recall": 1.0
+          },
+          "structuring": {
+            "caught": 18,
+            "planted": 18,
+            "recall": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.6704,
+        "tp": 51,
+        "fp": 3,
+        "fn": 3,
+        "tn": 970,
+        "precision": 0.9444,
+        "recall": 0.9444,
+        "f1": 0.9444,
+        "fpr": 0.0031,
+        "alerts_per_10k": 52.6,
+        "rings_detected": 17,
+        "rings_total": 18,
+        "rings_fully_traced": 16,
+        "pattern_recall": {
+          "chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "cross_bank_layering": {
+            "caught": 9,
+            "planted": 9,
+            "recall": 1.0
+          },
+          "cycle": {
+            "caught": 7,
+            "planted": 7,
+            "recall": 1.0
+          },
+          "dormant_burst": {
+            "caught": 4,
+            "planted": 4,
+            "recall": 1.0
+          },
+          "fan_in_chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_out_cashout": {
+            "caught": 2,
+            "planted": 2,
+            "recall": 1.0
+          },
+          "sleeper": {
+            "caught": 2,
+            "planted": 4,
+            "recall": 0.5
+          },
+          "small_chain": {
+            "caught": 3,
+            "planted": 4,
+            "recall": 0.75
+          },
+          "structuring": {
+            "caught": 12,
+            "planted": 12,
+            "recall": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.6704,
+        "tp": 69,
+        "fp": 2,
+        "fn": 1,
+        "tn": 971,
+        "precision": 0.9718,
+        "recall": 0.9857,
+        "f1": 0.9787,
+        "fpr": 0.0021,
+        "alerts_per_10k": 68.1,
+        "rings_detected": 18,
+        "rings_total": 18,
+        "rings_fully_traced": 17,
+        "pattern_recall": {
+          "chain": {
+            "caught": 10,
+            "planted": 10,
+            "recall": 1.0
+          },
+          "cross_bank_layering": {
+            "caught": 12,
+            "planted": 12,
+            "recall": 1.0
+          },
+          "cycle": {
+            "caught": 8,
+            "planted": 8,
+            "recall": 1.0
+          },
+          "dormant_burst": {
+            "caught": 5,
+            "planted": 5,
+            "recall": 1.0
+          },
+          "fan_in_chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_out_cashout": {
+            "caught": 2,
+            "planted": 2,
+            "recall": 1.0
+          },
+          "sleeper": {
+            "caught": 4,
+            "planted": 4,
+            "recall": 1.0
+          },
+          "small_chain": {
+            "caught": 3,
+            "planted": 4,
+            "recall": 0.75
+          },
+          "structuring": {
+            "caught": 19,
+            "planted": 19,
+            "recall": 1.0
+          }
+        }
+      },
+      {
+        "threshold": 0.6704,
+        "tp": 61,
+        "fp": 5,
+        "fn": 1,
+        "tn": 968,
+        "precision": 0.9242,
+        "recall": 0.9839,
+        "f1": 0.9531,
+        "fpr": 0.0051,
+        "alerts_per_10k": 63.8,
+        "rings_detected": 17,
+        "rings_total": 18,
+        "rings_fully_traced": 17,
+        "pattern_recall": {
+          "chain": {
+            "caught": 8,
+            "planted": 8,
+            "recall": 1.0
+          },
+          "cross_bank_layering": {
+            "caught": 11,
+            "planted": 11,
+            "recall": 1.0
+          },
+          "cycle": {
+            "caught": 7,
+            "planted": 7,
+            "recall": 1.0
+          },
+          "dormant_burst": {
+            "caught": 5,
+            "planted": 5,
+            "recall": 1.0
+          },
+          "fan_in_chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_out_cashout": {
+            "caught": 2,
+            "planted": 2,
+            "recall": 1.0
+          },
+          "sleeper": {
+            "caught": 1,
+            "planted": 2,
+            "recall": 0.5
+          },
+          "small_chain": {
+            "caught": 4,
+            "planted": 4,
+            "recall": 1.0
+          },
+          "structuring": {
+            "caught": 17,
+            "planted": 17,
+            "recall": 1.0
+          }
+        }
+      }
+    ]
+  },
+  "ablations": {
+    "full": {
+      "precision": 0.968,
+      "recall": 0.956,
+      "f1": 0.962,
+      "ap": 0.99
+    },
+    "no_propagation": {
+      "precision": 0.963,
+      "recall": 0.962,
+      "f1": 0.962,
+      "ap": 0.991
+    },
+    "no_device_feature": {
+      "precision": 0.982,
+      "recall": 0.949,
+      "f1": 0.965,
+      "ap": 0.985
+    }
+  },
+  "operating_point": {
+    "threshold": 0.6704,
+    "tp": 57,
+    "fp": 1,
+    "fn": 4,
+    "tn": 972,
+    "precision": 0.9828,
+    "recall": 0.9344,
+    "f1": 0.958,
+    "fpr": 0.001,
+    "alerts_per_10k": 56.1,
+    "rings_detected": 16,
+    "rings_total": 18,
+    "rings_fully_traced": 16,
+    "pattern_recall": {
+      "chain": {
+        "caught": 8,
+        "planted": 8,
+        "recall": 1.0
+      },
+      "cross_bank_layering": {
+        "caught": 9,
+        "planted": 9,
+        "recall": 1.0
+      },
+      "cycle": {
+        "caught": 7,
+        "planted": 7,
+        "recall": 1.0
+      },
+      "dormant_burst": {
+        "caught": 6,
+        "planted": 6,
+        "recall": 1.0
+      },
+      "fan_in_chain": {
+        "caught": 6,
+        "planted": 6,
+        "recall": 1.0
+      },
+      "fan_out_cashout": {
+        "caught": 2,
+        "planted": 2,
+        "recall": 1.0
+      },
+      "sleeper": {
+        "caught": 1,
+        "planted": 3,
+        "recall": 0.333
+      },
+      "small_chain": {
+        "caught": 2,
+        "planted": 4,
+        "recall": 0.5
+      },
+      "structuring": {
+        "caught": 16,
+        "planted": 16,
+        "recall": 1.0
+      }
+    }
+  }
+}
