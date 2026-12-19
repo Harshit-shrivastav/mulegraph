@@ -10,6 +10,15 @@ MuleGraph builds a synthetic consortium-wide transaction graph, scores every acc
 
 Live demo: https://harshit-shrivastav.github.io/mulegraph/
 
+## Deliverables
+
+| What | Where |
+| --- | --- |
+| Working app | https://harshit-shrivastav.github.io/mulegraph/ (served from `docs/`) |
+| Deck, 7 slides | `slides/MuleGraph-FIN06.pptx` (PDF render in `slides/preview/`) |
+| Walkthrough video, 48 s | `slides/MuleGraph-walkthrough.mp4` |
+| Reproducible numbers | `results/metrics.json`, rebuilt by `python3 -m pipeline.run` |
+
 ## What the app does
 
 Three screens, all driven by one reproducible run:
