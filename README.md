@@ -15,7 +15,8 @@ Live demo: https://harshit-shrivastav.github.io/mulegraph/
 | What | Where |
 | --- | --- |
 | Working app | https://harshit-shrivastav.github.io/mulegraph/ (served from `docs/`) |
-| Deck, 14 slides | `slides/MuleGraph-FIN06.pptx` (PDF render in `slides/MuleGraph-FIN06.pdf`) |
+| Submission deck, 7 slides (official format) | `slides/MuleGraph-FIN06-7slides.pptx` (PDF in `slides/MuleGraph-FIN06-7slides.pdf`) |
+| Detailed deck, 14 slides | `slides/MuleGraph-FIN06.pptx` (PDF in `slides/MuleGraph-FIN06.pdf`) |
 | Walkthrough video, 63 s | `slides/MuleGraph-walkthrough.mp4` |
 | Reproducible numbers | `results/metrics.json`, rebuilt by `python3 -m pipeline.run` |
 
@@ -141,7 +142,8 @@ pipeline/      synth.py generator, features.py, score.py, temporal.py window mod
                evaluate.py, layout.py, run.py (the runner)
 service/       core.py scoring core, api.py HTTP API, mcp_server.py MCP tools,
                agent_demo.py and consortium_demo.py worked examples
-slides/        build_deck.py, MuleGraph-FIN06.pptx and .pdf, make_video.js,
+slides/        build_deck7.py and MuleGraph-FIN06-7slides (the submitted seven),
+               build_deck.py and MuleGraph-FIN06 (the detailed fourteen), make_video.js,
                MuleGraph-walkthrough.mp4, demo.html
 results/       metrics.json, model.json, scale.json from the published runs
 tests/         determinism and metric-math tests
