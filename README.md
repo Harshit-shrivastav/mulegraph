@@ -35,13 +35,13 @@ The headline detector is the combined score: the higher of the static 90-day sco
 
 | Metric | Mean ± 95% CI | Min | Max |
 | --- | --- | --- | --- |
-| Precision | 95.7% ± 1.2 | 88.2% | 100.0% |
-| Recall | 95.4% ± 1.2 | 90.0% | 100.0% |
-| F1 | 0.955 ± 0.009 | 0.915 | 1.000 |
-| False positive rate | 0.30% ± 0.10 | 0.00% | 0.80% |
-| Rings detected (of 18) | 17.6 ± 0.3 | 16 | 18 |
+| Precision | 93.6% ± 1.4 | 85.9% | 98.4% |
+| Recall | 97.0% ± 1.0 | 91.5% | 100.0% |
+| F1 | 0.952 ± 0.009 | 0.917 | 0.992 |
+| False positive rate | 0.40% ± 0.10 | 0.10% | 1.00% |
+| Rings detected (of 18) | 17.8 ± 0.2 | 16 | 18 |
 
-Average precision across the held-out seeds: **0.983**. On the display seed (4) the operating point is precision 0.949, recall 0.918: 56 true positives, 3 false positives, 5 false negatives.
+Average precision across the held-out seeds: **0.982**. On the display seed (4) the operating point is precision 0.921, recall 0.951: 58 true positives, 5 false positives, 3 false negatives.
 
 The model, the feature scaler and the operating threshold are fitted only on seeds 1, 2 and 3. Every number above comes from a seed the model never saw.
 
@@ -51,9 +51,9 @@ The model, the feature scaler and the operating threshold are fitted only on see
 
 The misses are the interesting part, and they are in the app. These are the three weakest patterns, aggregated over every planted ring in all 25 held-out seeds:
 
-- **dormant burst**: 97 of 125 caught (78%).
-- **sleeper**: 66 of 77 caught (86%).
-- **chain**: 197 of 207 caught (95%).
+- **sleeper**: 68 of 77 caught (88%).
+- **dormant burst**: 111 of 125 caught (89%).
+- **chain**: 200 of 207 caught (97%).
 
 - **Collection agents and business correspondents** are the main false positives: many payers in, most of the money out within a day, sometimes in slices just under the reporting line. They are legitimate, and the only thing that separates them is tenure, steady cadence and KYC, not structure.
 
@@ -65,19 +65,31 @@ The 2027 framing is sourced, not decorative: EU AI Act Article 19 requires high-
 
 | Addition | What it does | Measured |
 | --- | --- | --- |
-| Temporal model | scores five trailing-30-day windows and takes the peak, so a ring that wakes up and goes quiet is not averaged away | sleepers caught 66 of 77 vs 35 of 77 static; precision 0.957 vs 0.974; recall 0.954 vs 0.953 |
-| Reviewer loop | dismissals return as labelled negatives; the queue is recalibrated weekly | precision 0.889 to 0.992 over four weeks; one refit on all 56 dismissals moves precision 0.864 to 0.873 and false positives 9.7 to 8.9 per seed |
+| Temporal model | scores five trailing-30-day windows and takes the peak, so a ring that wakes up and goes quiet is not averaged away | sleepers caught 68 of 77 vs 40 of 77 static; precision 0.936 vs 0.971; recall 0.970 vs 0.953 |
+| Reviewer loop | dismissals return as labelled negatives; the queue is recalibrated weekly | precision 0.984 to 1.000 over four weeks; one refit on all 41 dismissals moves precision 0.885 to 0.890 and false positives 8.0 to 7.6 per seed |
 | Typology matching | two descriptions per ring, ten behavioural features and a structural role embedding, matched by cosine to prototypes from seeds 1-3 | ten features alone top-1 56.2%, embedding alone 71.1%, mixed at 0.50: **top-1 81.8%, top-3 97.6%** over 450 rings |
 | Consortium payload | banks exchange hashed accounts, risk band, cluster id and reason codes, never account ids | 10 of 10 counterparties matched at the receiving bank, 1,680 bytes |
 | Agent interface | HTTP API plus an MCP server exposing list_alerts, explain_alert, verify_ledger and record_decision | `python3 -m service.agent_demo` |
-| Decision ledger | every decision hashed and chained; the app re-verifies the chain in the browser | 59 records, chain intact |
-| Case flow | confirm, dismiss, escalate, appeal; an appeal reopens the case and keeps both records | 242 queued, 89 confirmed, 56 dismissed, 97 escalated, 0 dismissed cases were in fact mules |
+| Decision ledger | every decision hashed and chained; the app re-verifies the chain in the browser | 63 records, chain intact |
+| Case flow | confirm, dismiss, escalate, appeal; an appeal reopens the case and keeps both records | 242 queued, 86 confirmed, 41 dismissed, 115 escalated, 0 dismissed cases were in fact mules |
 
-The honest readings: the single refit on all 56 dismissals now shows a small gain (precision 0.864 to 0.873, false positives 9.7 to 8.9 per seed) rather than the wash it looked like on seven seeds, and it is still much smaller than the weekly table, which gets most of its improvement from the threshold moving with the evidence. And the combined temporal score needs a much higher threshold (0.986 against 0.750), which costs 2.5 points of precision to buy 0.7 points of recall.
+The honest readings: the single refit on all 41 dismissals shows a small gain (precision 0.885 to 0.890, false positives 8.0 to 7.6 per seed) rather than a wash, and it is still much smaller than the weekly table, which gets most of its improvement from the threshold moving with the evidence. And the combined temporal score needs a much higher threshold (0.977 against 0.718), which costs 3.5 points of precision to buy 1.7 points of recall and 28 sleeper accounts.
 
-## Tried and dropped
+## Tried and dropped, and one defect fixed
 
-The structural role embedding earned its place in typology matching and did not earn one in the detector. Added as a sixteenth feature (structural role rarity, one minus the cosine between an account's role vector and the world's mean role), it moved the ablation F1 from 0.963 to 0.960 and average precision from 0.988 to 0.987. It is not in the model. The code that produces the embedding stays, because the typology matcher uses it and gains 25 points of top-1 accuracy from it.
+The structural role embedding earned its place in typology matching and did not earn one in the detector. Added as a sixteenth feature (structural role rarity, one minus the cosine between an account's role vector and the world's mean role vector), it moved the ablation F1 from 0.963 to 0.960 and average precision from 0.988 to 0.987. It is not in the model. The code that produces the embedding stays, because the typology matcher uses it and gains 25 points of top-1 accuracy from it.
+
+The dormancy feature was broken and is now fixed. It used to fire only when an account had a gap of 45 or more days followed by a burst of 10 or more transactions in a day. On the calibration seeds no planted dormant-burst account meets either half: their real gaps run 12.6 to 37.9 days with a median of 21.8, and their bursts run 1 to 21 transactions with a median of 8. The feature never fired once. It is now graded, min(1, gap/30) times min(1, burst/8), and the trade is visible rather than argued:
+
+| | before | after |
+| --- | --- | --- |
+| Dormant burst caught | 97 of 125 (77.6%) | 111 of 125 (88.8%) |
+| Precision | 0.957 | 0.936 |
+| Recall | 0.954 | 0.970 |
+| F1 | 0.955 | 0.952 |
+| Average precision | 0.983 | 0.982 |
+
+It buys 14 dormant-burst accounts and 1.6 points of recall for 2.1 points of precision and 0.003 of F1. Kept, because a feature that provably never fires is a defect, and because dormant burst is the pattern this build is weakest on.
 
 ## How it works
 
