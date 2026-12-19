@@ -15,10 +15,14 @@ import math
 import os
 import time
 
-from . import cases, evaluate, features, layout, ledger, score, synth, temporal, typology
+from . import cases, embed, evaluate, features, layout, ledger, score, synth, temporal, typology
 
 CALIB_SEEDS = [1, 2, 3]
-EVAL_SEEDS = [4, 5, 6, 7, 8, 9, 10]
+
+# World size. The default is the demo build; the CLI can scale it up to check that
+# nothing in the pipeline is tuned to one particular consortium size.
+SCALE = {"n_individuals": 780, "n_merchants": 64, "rings_per_pattern": 2}
+EVAL_SEEDS = list(range(4, 29))          # 25 held-out seeds
 ALPHAS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
 
 
@@ -29,10 +33,21 @@ _BUILD_CACHE = {}
 def build(seed):
     """Memoised: the generator and the featuriser are both deterministic."""
     if seed not in _BUILD_CACHE:
-        world, meta = synth.build_world(seed)
+        world, meta = synth.build_world(seed, **SCALE)
         feats = features.compute(world.accounts, world.txns, synth.WINDOW_DAYS)
         _BUILD_CACHE[seed] = (world, feats, meta)
     return _BUILD_CACHE[seed]
+
+
+_ROLES = {}
+
+
+def roles(seed):
+    """Structural role vectors for one world, memoised."""
+    if seed not in _ROLES:
+        world, _, _ = build(seed)
+        _ROLES[seed] = embed.node_roles(world.accounts, world.txns)
+    return _ROLES[seed]
 
 
 def score_all(world, feats, model, mean, std, alpha, drop=()):
@@ -158,7 +173,7 @@ def focus_set(scores, threshold, factor=0.5):
     return {a for a, s in scores.items() if s >= factor * threshold}
 
 
-def payload(seed, model, mean, std, alpha, chosen, with_layout=True, protos=None):
+def payload(seed, model, mean, std, alpha, chosen, with_layout=True, protos=None, hand_weight=0.5):
     world, feats, meta = build(seed)
     base, final_static, neigh, rows = score_all(world, feats, model, mean, std, alpha)
     peaks, peak_days = temporal_scores(seed)
@@ -218,8 +233,9 @@ def payload(seed, model, mean, std, alpha, chosen, with_layout=True, protos=None
             "inflow": sum(world.accounts[m] and feats[m]["_raw"]["in_amt"] for m in c["members"]),
             "banks": sorted({world.accounts[m]["bank"] for m in c["members"]}),
             "planted": sum(1 for m in c["members"] if world.accounts[m]["label"]),
-            "typology": (typology.classify(
-                typology.ring_vector([aids[i] for i in members], feats, world.accounts), protos)[:3]
+            "typology": (embed.classify(
+                embed.hybrid_vector([aids[i] for i in members], feats, world.accounts,
+                                    roles(seed), hand_weight), protos)[:3]
                 if protos else []),
         })
 
@@ -311,9 +327,17 @@ def main():
     ap.add_argument("--no-layout", action="store_true")
     ap.add_argument("--out", default="docs/data.json")
     ap.add_argument("--results", default="results")
+    ap.add_argument("--n-individuals", type=int, default=SCALE["n_individuals"])
+    ap.add_argument("--n-merchants", type=int, default=SCALE["n_merchants"])
+    ap.add_argument("--rings-per-pattern", type=int, default=SCALE["rings_per_pattern"])
     args = ap.parse_args()
 
+    SCALE["n_individuals"] = args.n_individuals
+    SCALE["n_merchants"] = args.n_merchants
+    SCALE["rings_per_pattern"] = args.rings_per_pattern
     t0 = time.time()
+    print("scale: %d individuals, %d merchants, %d rings per pattern"
+          % (args.n_individuals, args.n_merchants, args.rings_per_pattern))
     print("building calibration worlds", CALIB_SEEDS)
     calib = []
     for s in CALIB_SEEDS:
@@ -333,8 +357,13 @@ def main():
     model = score.fit_logreg(rows, labels)
     print("model fitted on %d accounts (%d planted)" % (len(rows), sum(labels)))
     tinfo = fit_temporal(calib)
-    protos = typology.prototypes([(w, f) for _, w, f in calib])
-    print("typology prototypes built for %d patterns" % len(protos))
+    calib_roles = [(w, f, roles(s)) for s, w, f in calib]
+    hand_weight, weight_grid = embed.choose_hand_weight(calib_roles)
+    protos = embed.hybrid_prototypes(calib_roles, hand_weight)
+    protos_hand = typology.prototypes([(w, f) for _, w, f in calib])
+    protos_emb = embed.prototypes([(w, r) for w, f, r in calib_roles])
+    print("typology: %d patterns, hand weight %.2f chosen on calibration seeds (grid %s)"
+          % (len(protos), hand_weight, ["%.2f" % w for w, _ in weight_grid]))
     print("temporal window model fitted on %d rows (%d positives) over checkpoints %s"
           % (tinfo["rows"], tinfo["positives"], temporal.CHECKPOINTS))
 
@@ -363,7 +392,8 @@ def main():
 
     if args.seed is not None:
         data, world, feats, final, lab, at = payload(
-            args.seed, model, mean, std, alpha, chosen, with_layout=not args.no_layout, protos=protos)
+            args.seed, model, mean, std, alpha, chosen, with_layout=not args.no_layout, protos=protos,
+            hand_weight=hand_weight)
         print(json.dumps(at, indent=2)[:1500])
         return
 
@@ -416,7 +446,8 @@ def main():
 
     display_seed = EVAL_SEEDS[0]
     data, world, feats, final, lab, at = payload(
-        display_seed, model, mean, std, alpha, chosen, with_layout=not args.no_layout, protos=protos)
+        display_seed, model, mean, std, alpha, chosen, with_layout=not args.no_layout, protos=protos,
+        hand_weight=hand_weight)
 
     # held-out aggregate across every evaluation seed
     per_seed = []
@@ -433,8 +464,14 @@ def main():
 
     def agg(field):
         vals = [r[field] for r in per_seed]
-        return {"mean": round(sum(vals) / len(vals), 3), "min": round(min(vals), 3),
-                "max": round(max(vals), 3)}
+        n = len(vals)
+        mean = sum(vals) / n
+        var = sum((v - mean) ** 2 for v in vals) / (n - 1) if n > 1 else 0.0
+        se = math.sqrt(var / n)
+        # two-sided 95% interval, t multiplier for the sample size
+        t = {4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228}.get(n, 2.064 if n <= 25 else 1.96)
+        return {"mean": round(mean, 3), "min": round(min(vals), 3), "max": round(max(vals), 3),
+                "sd": round(math.sqrt(var), 3), "ci95": round(t * se, 3), "n": n}
 
     data["metrics"]["held_out"] = {
         "seeds": EVAL_SEEDS,
@@ -445,19 +482,38 @@ def main():
         "ap_mean": round(sum(aps) / len(aps), 4),
         "per_seed": per_seed,
     }
+    pat_agg = {}
+    for row in per_seed:
+        for k, v in row["pattern_recall"].items():
+            a = pat_agg.setdefault(k, [0, 0])
+            a[0] += v["caught"]
+            a[1] += v["planted"]
+    data["metrics"]["pattern_aggregate"] = {
+        k: {"caught": c, "planted": n, "recall": round(c / n, 3)}
+        for k, (c, n) in sorted(pat_agg.items())
+    }
     data["metrics"]["ablations"] = ablations
 
     # ---- typology matching accuracy on held-out seeds
     held_worlds = [(build(s)[0], build(s)[1]) for s in EVAL_SEEDS]
-    typo = typology.evaluate(held_worlds, protos)
+    held_roles = [(w, f, roles(s)) for s, (w, f) in zip(EVAL_SEEDS, held_worlds)]
+    typo_hand = typology.evaluate(held_worlds, protos_hand)
+    typo_emb = embed.evaluate([(w, r) for w, f, r in held_roles], protos_emb)
+    typo = embed.evaluate_hybrid(held_roles, protos, hand_weight)
     data["typology"] = {
         "prototypes": {k: len(v) for k, v in protos.items()},
         "prototype_count": len(protos),
+        "hand_weight": hand_weight,
+        "weight_grid": [{"weight": w, "top1": round(s, 3)} for w, s in weight_grid],
         "held_out": typo,
-        "note": "Prototypes are centroids of ring vectors from seeds 1-3. Accuracy is measured on every "
-                "planted ring in seeds 4-10, including the rings the detector missed.",
+        "hand_features": typo_hand,
+        "structural_embedding": typo_emb,
+        "note": "Three matchers measured on every planted ring in the held-out seeds, including rings the "
+                "detector missed: ten hand features, a structural role embedding, and the two concatenated. "
+                "The mix weight is chosen by leave-one-seed-out on the calibration seeds only.",
     }
-    print("typology: top1 %.3f  top3 %.3f over %d held-out rings" % (typo["top1"], typo["top3"], typo["rings"]))
+    print("typology hand %.3f / embed %.3f / hybrid %.3f top1 over %d held-out rings"
+          % (typo_hand["top1"], typo_emb["top1"], typo["top1"], typo["rings"]))
 
     # ---- weekly recalibration with a week of analyst decisions
     items = data["cases"]["items"]
@@ -625,6 +681,7 @@ def main():
     with open(os.path.join(args.results, "metrics.json"), "w") as fh:
         json.dump({"meta": data["meta"], "held_out": data["metrics"]["held_out"],
                    "ablations": ablations, "operating_point": at,
+                   "pattern_aggregate": data["metrics"]["pattern_aggregate"],
                    "temporal": data["metrics"]["temporal"],
                    "typology": data["typology"],
                    "ledger": {"algorithm": data["ledger"]["algorithm"],
