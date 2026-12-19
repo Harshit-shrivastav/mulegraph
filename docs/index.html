@@ -21,6 +21,8 @@
 <nav class="tabs">
   <a href="#/network" data-view="network">Network</a>
   <a href="#/account" data-view="account">Account drill-down</a>
+  <a href="#/cases" data-view="cases">Cases</a>
+  <a href="#/ledger" data-view="ledger">Decision ledger</a>
   <a href="#/metrics" data-view="metrics">Detection metrics</a>
 </nav>
 
@@ -99,6 +101,45 @@
     </div>
   </section>
 
+  <!-- ---------------------------------------------------------- cases -->
+  <section id="view-cases" class="view">
+    <div class="metrics-grid" id="case-stats" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>Review queue</h2>
+        <div class="body" style="padding:0" id="case-table"></div>
+      </div>
+      <div>
+        <div class="card" id="case-detail"></div>
+        <div class="card" style="margin-top:14px">
+          <h2>Correction loop</h2>
+          <div class="body" id="case-feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- ledger -->
+  <section id="view-ledger" class="view">
+    <div class="card">
+      <h2>Decision records</h2>
+      <div class="body">
+        <p class="hint" style="margin:0 0 10px">
+          Every alert writes a record holding the model version, the threshold, the score, the reason codes,
+          a digest of the feature values and the timestamp, chained through the previous record's hash.
+          Verification below recomputes the SHA-256 chain in this browser; it does not ask the server.
+        </p>
+        <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap">
+          <button class="chip on" id="ledger-verify">Verify chain</button>
+          <button class="chip" id="ledger-tamper">Tamper with one record, then verify</button>
+        </div>
+        <div id="ledger-status"></div>
+        <div class="hint" id="ledger-meta" style="margin-bottom:10px"></div>
+      </div>
+      <div style="padding:0" id="ledger-table"></div>
+    </div>
+  </section>
+
   <!-- ---------------------------------------------------------- metrics -->
   <section id="view-metrics" class="view">
     <div class="metrics-grid" id="stat-cards"></div>
@@ -126,6 +167,17 @@
       <div class="card">
         <h2>Recall by planted pattern</h2>
         <div class="body" id="patterns"></div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>Temporal model: before and after, same held-out seeds</h2>
+        <div class="body" id="temporal"></div>
+      </div>
+      <div class="card">
+        <h2>Typology matching</h2>
+        <div class="body" id="typology"></div>
       </div>
     </div>
 
@@ -160,6 +212,8 @@ python3 -m unittest discover -s tests -v</pre>
 <script src="js/core.js"></script>
 <script src="js/network.js"></script>
 <script src="js/account.js"></script>
+<script src="js/cases.js"></script>
+<script src="js/ledger.js"></script>
 <script src="js/metrics.js"></script>
 </body>
 </html>
