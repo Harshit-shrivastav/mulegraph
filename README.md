@@ -136,8 +136,14 @@ To open the app, serve `docs/` (`python3 -m http.server` inside `docs/`) or open
 
 ```
 docs/          the app (index.html, styles.css, js/, data.json, data.js)
-pipeline/      generator, features, model, evaluation, layout, runner
-results/       metrics.json from the published run
+pipeline/      synth.py generator, features.py, score.py, temporal.py window model,
+               embed.py structural role embeddings, typology.py, cases.py, ledger.py,
+               evaluate.py, layout.py, run.py (the runner)
+service/       core.py scoring core, api.py HTTP API, mcp_server.py MCP tools,
+               agent_demo.py and consortium_demo.py worked examples
+slides/        build_deck.py, MuleGraph-FIN06.pptx and .pdf, make_video.js,
+               MuleGraph-walkthrough.mp4, demo.html
+results/       metrics.json, model.json, scale.json from the published runs
 tests/         determinism and metric-math tests
 ```
 
