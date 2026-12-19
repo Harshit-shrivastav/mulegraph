@@ -47,6 +47,8 @@ The model, the feature scaler and the operating threshold are fitted only on see
 
 **Scale check.** The same pipeline at 4.5x the size, 4,666 accounts and 72 planted rings, refitted on calibration seeds at that size: precision 0.943, recall 0.955, 71 of 72 rings found, 64 traced end to end, in about three minutes on one CPU core (`results/scale.json`).
 
+**Reproducibility check.** A fresh `python3 -m pipeline.run` reproduces the committed `results/metrics.json` exactly, byte for byte apart from the generation timestamp. That was verified on the final build, not assumed: the same generator seed, the same features, the same model fit and the same thresholds give the same numbers every time.
+
 ## Where it fails
 
 The misses are the interesting part, and they are in the app. These are the three weakest patterns, aggregated over every planted ring in all 25 held-out seeds:
