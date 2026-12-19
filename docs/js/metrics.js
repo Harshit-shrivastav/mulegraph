@@ -71,6 +71,14 @@
     const t = D.typology;
     if (!t) return "<p class='hint'>No typology run in this build.</p>";
     const h = t.held_out;
+    const hand = t.hand_features || null;
+    const emb = t.structural_embedding || null;
+    const cmp = (hand && emb) ? "<table class='tight' style='margin-bottom:14px'><thead><tr><th>Matcher</th>" +
+      "<th class='num'>top-1</th><th class='num'>top-3</th></tr></thead><tbody>" +
+      "<tr><td>ten behavioural features</td><td class='num'>" + App.pct(hand.top1, 1) + "</td><td class='num'>" + App.pct(hand.top3, 1) + "</td></tr>" +
+      "<tr><td>structural embedding</td><td class='num'>" + App.pct(emb.top1, 1) + "</td><td class='num'>" + App.pct(emb.top3, 1) + "</td></tr>" +
+      "<tr><td><b>both, mixed at " + (t.hand_weight) + "</b></td><td class='num'><b>" + App.pct(h.top1, 1) +
+      "</b></td><td class='num'><b>" + App.pct(h.top3, 1) + "</b></td></tr></tbody></table>" : "";
     const rows = Object.entries(h.per_pattern).map(([k, v]) => {
       const wrong = (h.most_confused_with[k] || "").replace(/_/g, " ");
       return "<tr><td>" + k.replace(/_/g, " ") +
@@ -78,8 +86,10 @@
         "</div></td><td class='num'>" + v.correct + " / " + v.rings + "</td></tr>";
     }).join("");
     return "<p class='hint' style='margin:0 0 10px'>Each cluster is matched to stored typology prototypes by cosine " +
-      "similarity of its behavioural vector. Measured on every planted ring in the held-out seeds, including rings " +
-      "the detector missed.</p>" +
+      "over two descriptions of the ring: ten behavioural features (hold time, pass-through, structuring share) and " +
+      "a structural role embedding, which gives every account a vector from the graph around it (degree at one and two " +
+      "hops, reciprocity, whether its counterparties trade with each other) and pools those vectors per ring. " +
+      "Measured on every planted ring in the held-out seeds, including rings the detector missed.</p>" + cmp +
       "<div style='display:flex; gap:22px; margin-bottom:10px'><div><div class='lbl hint'>top-1</div>" +
       "<div style='font-size:26px; font-weight:700'>" + App.pct(h.top1, 1) + "</div></div>" +
       "<div><div class='lbl hint'>top-3</div><div style='font-size:26px; font-weight:700'>" + App.pct(h.top3, 1) +
@@ -87,8 +97,10 @@
       "</div></div></div>" +
       "<table class='tight'><thead><tr><th>Typology</th><th class='num'>Correct</th></tr></thead><tbody>" +
       rows + "</tbody></table>" +
-      "<p class='hint' style='margin:10px 0 0'>Chains and cross-bank layering rings genuinely look alike; they differ " +
-      "mainly in hold time, which the vector captures weakly. That is the next feature to add, not a claim to fix today.</p>";
+      "<p class='hint' style='margin:10px 0 0'>The mix weight was chosen by leave-one-seed-out on the calibration " +
+      "seeds, never on an evaluation seed. Fan-in chains remain the weak pattern (" +
+      (h.per_pattern.fan_in_chain ? h.per_pattern.fan_in_chain.correct + " of " + h.per_pattern.fan_in_chain.rings : "n/a") +
+      "): structurally they look like a dormant burst until you know which account the money came from first.</p>";
   }
 
   function failureNotes(row) {
