@@ -75,6 +75,10 @@ The 2027 framing is sourced, not decorative: EU AI Act Article 19 requires high-
 
 The honest readings: the single refit on all 56 dismissals now shows a small gain (precision 0.864 to 0.873, false positives 9.7 to 8.9 per seed) rather than the wash it looked like on seven seeds, and it is still much smaller than the weekly table, which gets most of its improvement from the threshold moving with the evidence. And the combined temporal score needs a much higher threshold (0.986 against 0.750), which costs 2.5 points of precision to buy 0.7 points of recall.
 
+## Tried and dropped
+
+The structural role embedding earned its place in typology matching and did not earn one in the detector. Added as a sixteenth feature (structural role rarity, one minus the cosine between an account's role vector and the world's mean role), it moved the ablation F1 from 0.963 to 0.960 and average precision from 0.988 to 0.987. It is not in the model. The code that produces the embedding stays, because the typology matcher uses it and gains 25 points of top-1 accuracy from it.
+
 ## How it works
 
 ```
