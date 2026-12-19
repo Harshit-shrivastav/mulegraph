@@ -1,7 +1,7 @@
 {
   "meta": {
     "seed": 4,
-    "generated_at": "2026-12-19T08:08:48Z",
+    "generated_at": "2026-12-19T08:47:06Z",
     "window_days": 90,
     "banks": [
       "Aranya Bank",
@@ -15,8 +15,8 @@
     "n_txns": 27319,
     "n_rings": 18,
     "n_planted": 61,
-    "alpha": 0.8,
-    "threshold": 0.9857,
+    "alpha": 0.5,
+    "threshold": 0.9771666666666667,
     "calib_seeds": [
       1,
       2,
@@ -86,75 +86,75 @@
       28
     ],
     "precision": {
-      "mean": 0.957,
-      "min": 0.882,
-      "max": 1.0,
-      "sd": 0.028,
-      "ci95": 0.012,
+      "mean": 0.936,
+      "min": 0.859,
+      "max": 0.984,
+      "sd": 0.033,
+      "ci95": 0.014,
       "n": 25
     },
     "recall": {
-      "mean": 0.954,
-      "min": 0.9,
+      "mean": 0.97,
+      "min": 0.915,
       "max": 1.0,
-      "sd": 0.03,
-      "ci95": 0.012,
+      "sd": 0.025,
+      "ci95": 0.01,
       "n": 25
     },
     "f1": {
-      "mean": 0.955,
-      "min": 0.915,
-      "max": 1.0,
-      "sd": 0.022,
+      "mean": 0.952,
+      "min": 0.917,
+      "max": 0.992,
+      "sd": 0.021,
       "ci95": 0.009,
       "n": 25
     },
     "fpr": {
-      "mean": 0.003,
-      "min": 0.0,
-      "max": 0.008,
+      "mean": 0.004,
+      "min": 0.001,
+      "max": 0.01,
       "sd": 0.002,
       "ci95": 0.001,
       "n": 25
     },
     "alerts_per_10k": {
-      "mean": 58.968,
+      "mean": 61.4,
       "min": 51.6,
-      "max": 68.3,
-      "sd": 4.305,
-      "ci95": 1.777,
+      "max": 74.8,
+      "sd": 5.122,
+      "ci95": 2.115,
       "n": 25
     },
     "rings_detected": {
-      "mean": 17.6,
+      "mean": 17.8,
       "min": 16,
       "max": 18,
-      "sd": 0.645,
-      "ci95": 0.266,
+      "sd": 0.5,
+      "ci95": 0.206,
       "n": 25
     },
     "rings_fully_traced": {
-      "mean": 16.08,
-      "min": 13,
+      "mean": 16.52,
+      "min": 15,
       "max": 18,
-      "sd": 1.115,
-      "ci95": 0.46,
+      "sd": 1.005,
+      "ci95": 0.415,
       "n": 25
     },
-    "ap_mean": 0.9829,
+    "ap_mean": 0.9818,
     "per_seed": [
       {
-        "threshold": 0.9857,
-        "tp": 56,
-        "fp": 3,
-        "fn": 5,
-        "tn": 970,
-        "precision": 0.9492,
-        "recall": 0.918,
-        "f1": 0.9333,
-        "fpr": 0.0031,
-        "alerts_per_10k": 57.1,
-        "rings_detected": 16,
+        "threshold": 0.9772,
+        "tp": 58,
+        "fp": 5,
+        "fn": 3,
+        "tn": 968,
+        "precision": 0.9206,
+        "recall": 0.9508,
+        "f1": 0.9355,
+        "fpr": 0.0051,
+        "alerts_per_10k": 60.9,
+        "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 16,
         "pattern_recall": {
@@ -174,9 +174,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 6,
-            "recall": 0.5
+            "recall": 0.667
           },
           "fan_in_chain": {
             "caught": 6,
@@ -189,9 +189,9 @@
             "recall": 1.0
           },
           "sleeper": {
-            "caught": 1,
+            "caught": 2,
             "planted": 3,
-            "recall": 0.333
+            "recall": 0.667
           },
           "small_chain": {
             "caught": 4,
@@ -206,16 +206,16 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 54,
-        "fp": 4,
-        "fn": 6,
-        "tn": 969,
-        "precision": 0.931,
-        "recall": 0.9,
-        "f1": 0.9153,
-        "fpr": 0.0041,
-        "alerts_per_10k": 56.1,
+        "threshold": 0.9772,
+        "tp": 56,
+        "fp": 5,
+        "fn": 4,
+        "tn": 968,
+        "precision": 0.918,
+        "recall": 0.9333,
+        "f1": 0.9256,
+        "fpr": 0.0051,
+        "alerts_per_10k": 59.1,
         "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 15,
@@ -236,9 +236,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 5,
-            "recall": 0.6
+            "recall": 0.8
           },
           "fan_in_chain": {
             "caught": 6,
@@ -261,26 +261,26 @@
             "recall": 1.0
           },
           "structuring": {
-            "caught": 12,
+            "caught": 13,
             "planted": 15,
-            "recall": 0.8
+            "recall": 0.867
           }
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 61,
-        "fp": 2,
-        "fn": 2,
-        "tn": 971,
-        "precision": 0.9683,
-        "recall": 0.9683,
-        "f1": 0.9683,
-        "fpr": 0.0021,
-        "alerts_per_10k": 60.8,
+        "threshold": 0.9772,
+        "tp": 62,
+        "fp": 3,
+        "fn": 1,
+        "tn": 970,
+        "precision": 0.9538,
+        "recall": 0.9841,
+        "f1": 0.9688,
+        "fpr": 0.0031,
+        "alerts_per_10k": 62.7,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 17,
         "pattern_recall": {
           "chain": {
             "caught": 8,
@@ -298,9 +298,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 4,
-            "recall": 0.75
+            "recall": 1.0
           },
           "fan_in_chain": {
             "caught": 6,
@@ -330,19 +330,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 67,
-        "fp": 4,
-        "fn": 0,
-        "tn": 969,
-        "precision": 0.9437,
-        "recall": 1.0,
-        "f1": 0.971,
-        "fpr": 0.0041,
-        "alerts_per_10k": 68.3,
+        "threshold": 0.9772,
+        "tp": 66,
+        "fp": 6,
+        "fn": 1,
+        "tn": 967,
+        "precision": 0.9167,
+        "recall": 0.9851,
+        "f1": 0.9496,
+        "fpr": 0.0062,
+        "alerts_per_10k": 69.2,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 18,
+        "rings_fully_traced": 17,
         "pattern_recall": {
           "chain": {
             "caught": 10,
@@ -385,23 +385,23 @@
             "recall": 1.0
           },
           "structuring": {
-            "caught": 18,
+            "caught": 17,
             "planted": 18,
-            "recall": 1.0
+            "recall": 0.944
           }
         }
       },
       {
-        "threshold": 0.9857,
+        "threshold": 0.9772,
         "tp": 54,
-        "fp": 0,
+        "fp": 2,
         "fn": 0,
-        "tn": 973,
-        "precision": 1.0,
+        "tn": 971,
+        "precision": 0.9643,
         "recall": 1.0,
-        "f1": 1.0,
-        "fpr": 0.0,
-        "alerts_per_10k": 52.6,
+        "f1": 0.9818,
+        "fpr": 0.0021,
+        "alerts_per_10k": 54.5,
         "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 18,
@@ -454,19 +454,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 68,
-        "fp": 2,
-        "fn": 2,
-        "tn": 971,
-        "precision": 0.9714,
-        "recall": 0.9714,
-        "f1": 0.9714,
-        "fpr": 0.0021,
-        "alerts_per_10k": 67.1,
+        "threshold": 0.9772,
+        "tp": 69,
+        "fp": 9,
+        "fn": 1,
+        "tn": 964,
+        "precision": 0.8846,
+        "recall": 0.9857,
+        "f1": 0.9324,
+        "fpr": 0.0092,
+        "alerts_per_10k": 74.8,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 17,
         "pattern_recall": {
           "chain": {
             "caught": 10,
@@ -484,9 +484,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 5,
-            "recall": 0.6
+            "recall": 0.8
           },
           "fan_in_chain": {
             "caught": 6,
@@ -516,16 +516,16 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 60,
-        "fp": 8,
-        "fn": 2,
-        "tn": 965,
-        "precision": 0.8824,
-        "recall": 0.9677,
-        "f1": 0.9231,
-        "fpr": 0.0082,
-        "alerts_per_10k": 65.7,
+        "threshold": 0.9772,
+        "tp": 61,
+        "fp": 10,
+        "fn": 1,
+        "tn": 963,
+        "precision": 0.8592,
+        "recall": 0.9839,
+        "f1": 0.9173,
+        "fpr": 0.0103,
+        "alerts_per_10k": 68.6,
         "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 17,
@@ -546,9 +546,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 5,
-            "recall": 0.6
+            "recall": 0.8
           },
           "fan_in_chain": {
             "caught": 6,
@@ -578,19 +578,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 52,
-        "fp": 4,
-        "fn": 2,
-        "tn": 969,
-        "precision": 0.9286,
-        "recall": 0.963,
-        "f1": 0.9455,
-        "fpr": 0.0041,
-        "alerts_per_10k": 54.5,
+        "threshold": 0.9772,
+        "tp": 53,
+        "fp": 6,
+        "fn": 1,
+        "tn": 967,
+        "precision": 0.8983,
+        "recall": 0.9815,
+        "f1": 0.9381,
+        "fpr": 0.0062,
+        "alerts_per_10k": 57.4,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 17,
         "pattern_recall": {
           "chain": {
             "caught": 7,
@@ -633,26 +633,26 @@
             "recall": 1.0
           },
           "structuring": {
-            "caught": 13,
+            "caught": 14,
             "planted": 14,
-            "recall": 0.929
+            "recall": 1.0
           }
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 60,
-        "fp": 2,
-        "fn": 6,
-        "tn": 971,
-        "precision": 0.9677,
-        "recall": 0.9091,
-        "f1": 0.9375,
-        "fpr": 0.0021,
-        "alerts_per_10k": 59.7,
+        "threshold": 0.9772,
+        "tp": 63,
+        "fp": 3,
+        "fn": 3,
+        "tn": 970,
+        "precision": 0.9545,
+        "recall": 0.9545,
+        "f1": 0.9545,
+        "fpr": 0.0031,
+        "alerts_per_10k": 63.5,
         "rings_detected": 17,
         "rings_total": 18,
-        "rings_fully_traced": 13,
+        "rings_fully_traced": 15,
         "pattern_recall": {
           "chain": {
             "caught": 10,
@@ -660,9 +660,9 @@
             "recall": 1.0
           },
           "cross_bank_layering": {
-            "caught": 8,
+            "caught": 10,
             "planted": 10,
-            "recall": 0.8
+            "recall": 1.0
           },
           "cycle": {
             "caught": 8,
@@ -670,9 +670,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 4,
+            "caught": 5,
             "planted": 6,
-            "recall": 0.667
+            "recall": 0.833
           },
           "fan_in_chain": {
             "caught": 6,
@@ -702,16 +702,16 @@
         }
       },
       {
-        "threshold": 0.9857,
+        "threshold": 0.9772,
         "tp": 64,
-        "fp": 3,
+        "fp": 4,
         "fn": 1,
-        "tn": 970,
-        "precision": 0.9552,
+        "tn": 969,
+        "precision": 0.9412,
         "recall": 0.9846,
-        "f1": 0.9697,
-        "fpr": 0.0031,
-        "alerts_per_10k": 64.5,
+        "f1": 0.9624,
+        "fpr": 0.0041,
+        "alerts_per_10k": 65.5,
         "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 17,
@@ -764,16 +764,16 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 56,
+        "threshold": 0.9772,
+        "tp": 57,
         "fp": 1,
-        "fn": 3,
+        "fn": 2,
         "tn": 972,
-        "precision": 0.9825,
-        "recall": 0.9492,
-        "f1": 0.9655,
+        "precision": 0.9828,
+        "recall": 0.9661,
+        "f1": 0.9744,
         "fpr": 0.001,
-        "alerts_per_10k": 55.2,
+        "alerts_per_10k": 56.2,
         "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 16,
@@ -799,9 +799,9 @@
             "recall": 1.0
           },
           "fan_in_chain": {
-            "caught": 4,
+            "caught": 5,
             "planted": 6,
-            "recall": 0.667
+            "recall": 0.833
           },
           "fan_out_cashout": {
             "caught": 2,
@@ -826,19 +826,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 61,
-        "fp": 2,
-        "fn": 2,
-        "tn": 971,
-        "precision": 0.9683,
-        "recall": 0.9683,
-        "f1": 0.9683,
-        "fpr": 0.0021,
-        "alerts_per_10k": 60.8,
+        "threshold": 0.9772,
+        "tp": 62,
+        "fp": 3,
+        "fn": 1,
+        "tn": 970,
+        "precision": 0.9538,
+        "recall": 0.9841,
+        "f1": 0.9688,
+        "fpr": 0.0031,
+        "alerts_per_10k": 62.7,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 17,
         "pattern_recall": {
           "chain": {
             "caught": 10,
@@ -856,9 +856,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 5,
+            "caught": 6,
             "planted": 6,
-            "recall": 0.833
+            "recall": 1.0
           },
           "fan_in_chain": {
             "caught": 6,
@@ -888,19 +888,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 60,
+        "threshold": 0.9772,
+        "tp": 61,
         "fp": 1,
-        "fn": 1,
+        "fn": 0,
         "tn": 972,
-        "precision": 0.9836,
-        "recall": 0.9836,
-        "f1": 0.9836,
+        "precision": 0.9839,
+        "recall": 1.0,
+        "f1": 0.9919,
         "fpr": 0.001,
-        "alerts_per_10k": 59.0,
+        "alerts_per_10k": 60.0,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 17,
+        "rings_fully_traced": 18,
         "pattern_recall": {
           "chain": {
             "caught": 8,
@@ -918,9 +918,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 4,
-            "recall": 0.75
+            "recall": 1.0
           },
           "fan_in_chain": {
             "caught": 6,
@@ -950,19 +950,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 55,
-        "fp": 1,
-        "fn": 2,
-        "tn": 972,
-        "precision": 0.9821,
-        "recall": 0.9649,
-        "f1": 0.9735,
-        "fpr": 0.001,
-        "alerts_per_10k": 54.4,
+        "threshold": 0.9772,
+        "tp": 56,
+        "fp": 3,
+        "fn": 1,
+        "tn": 970,
+        "precision": 0.9492,
+        "recall": 0.9825,
+        "f1": 0.9655,
+        "fpr": 0.0031,
+        "alerts_per_10k": 57.3,
         "rings_detected": 17,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 17,
         "pattern_recall": {
           "chain": {
             "caught": 8,
@@ -980,9 +980,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 4,
-            "recall": 0.75
+            "recall": 1.0
           },
           "fan_in_chain": {
             "caught": 6,
@@ -1012,24 +1012,24 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 60,
-        "fp": 1,
-        "fn": 4,
-        "tn": 972,
-        "precision": 0.9836,
-        "recall": 0.9375,
-        "f1": 0.96,
-        "fpr": 0.001,
-        "alerts_per_10k": 58.8,
+        "threshold": 0.9772,
+        "tp": 62,
+        "fp": 2,
+        "fn": 2,
+        "tn": 971,
+        "precision": 0.9688,
+        "recall": 0.9688,
+        "f1": 0.9688,
+        "fpr": 0.0021,
+        "alerts_per_10k": 61.7,
         "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 16,
         "pattern_recall": {
           "chain": {
-            "caught": 6,
+            "caught": 8,
             "planted": 8,
-            "recall": 0.75
+            "recall": 1.0
           },
           "cross_bank_layering": {
             "caught": 11,
@@ -1042,9 +1042,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 5,
-            "recall": 0.6
+            "recall": 0.8
           },
           "fan_in_chain": {
             "caught": 6,
@@ -1067,24 +1067,24 @@
             "recall": 1.0
           },
           "structuring": {
-            "caught": 18,
+            "caught": 17,
             "planted": 18,
-            "recall": 1.0
+            "recall": 0.944
           }
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 60,
-        "fp": 5,
-        "fn": 3,
-        "tn": 968,
-        "precision": 0.9231,
-        "recall": 0.9524,
-        "f1": 0.9375,
-        "fpr": 0.0051,
-        "alerts_per_10k": 62.7,
-        "rings_detected": 17,
+        "threshold": 0.9772,
+        "tp": 61,
+        "fp": 6,
+        "fn": 2,
+        "tn": 967,
+        "precision": 0.9104,
+        "recall": 0.9683,
+        "f1": 0.9385,
+        "fpr": 0.0062,
+        "alerts_per_10k": 64.7,
+        "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 16,
         "pattern_recall": {
@@ -1104,9 +1104,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 3,
+            "caught": 4,
             "planted": 5,
-            "recall": 0.6
+            "recall": 0.8
           },
           "fan_in_chain": {
             "caught": 6,
@@ -1136,16 +1136,16 @@
         }
       },
       {
-        "threshold": 0.9857,
+        "threshold": 0.9772,
         "tp": 61,
-        "fp": 1,
+        "fp": 3,
         "fn": 2,
-        "tn": 972,
-        "precision": 0.9839,
+        "tn": 970,
+        "precision": 0.9531,
         "recall": 0.9683,
-        "f1": 0.976,
-        "fpr": 0.001,
-        "alerts_per_10k": 59.8,
+        "f1": 0.9606,
+        "fpr": 0.0031,
+        "alerts_per_10k": 61.8,
         "rings_detected": 17,
         "rings_total": 18,
         "rings_fully_traced": 17,
@@ -1198,16 +1198,16 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 57,
+        "threshold": 0.9772,
+        "tp": 56,
         "fp": 4,
-        "fn": 4,
+        "fn": 5,
         "tn": 969,
-        "precision": 0.9344,
-        "recall": 0.9344,
-        "f1": 0.9344,
+        "precision": 0.9333,
+        "recall": 0.918,
+        "f1": 0.9256,
         "fpr": 0.0041,
-        "alerts_per_10k": 59.0,
+        "alerts_per_10k": 58.0,
         "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 15,
@@ -1228,9 +1228,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 5,
+            "caught": 4,
             "planted": 5,
-            "recall": 1.0
+            "recall": 0.8
           },
           "fan_in_chain": {
             "caught": 6,
@@ -1260,24 +1260,24 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 58,
-        "fp": 2,
-        "fn": 6,
-        "tn": 971,
-        "precision": 0.9667,
-        "recall": 0.9062,
-        "f1": 0.9355,
-        "fpr": 0.0021,
-        "alerts_per_10k": 57.9,
-        "rings_detected": 17,
+        "threshold": 0.9772,
+        "tp": 61,
+        "fp": 6,
+        "fn": 3,
+        "tn": 967,
+        "precision": 0.9104,
+        "recall": 0.9531,
+        "f1": 0.9313,
+        "fpr": 0.0062,
+        "alerts_per_10k": 64.6,
+        "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 16,
         "pattern_recall": {
           "chain": {
-            "caught": 6,
+            "caught": 7,
             "planted": 9,
-            "recall": 0.667
+            "recall": 0.778
           },
           "cross_bank_layering": {
             "caught": 10,
@@ -1290,9 +1290,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 2,
+            "caught": 4,
             "planted": 5,
-            "recall": 0.4
+            "recall": 0.8
           },
           "fan_in_chain": {
             "caught": 6,
@@ -1322,16 +1322,16 @@
         }
       },
       {
-        "threshold": 0.9857,
+        "threshold": 0.9772,
         "tp": 54,
-        "fp": 2,
+        "fp": 3,
         "fn": 5,
-        "tn": 971,
-        "precision": 0.9643,
+        "tn": 970,
+        "precision": 0.9474,
         "recall": 0.9153,
-        "f1": 0.9391,
-        "fpr": 0.0021,
-        "alerts_per_10k": 54.3,
+        "f1": 0.931,
+        "fpr": 0.0031,
+        "alerts_per_10k": 55.2,
         "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 15,
@@ -1384,7 +1384,7 @@
         }
       },
       {
-        "threshold": 0.9857,
+        "threshold": 0.9772,
         "tp": 58,
         "fp": 1,
         "fn": 0,
@@ -1446,19 +1446,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 57,
+        "threshold": 0.9772,
+        "tp": 59,
         "fp": 5,
-        "fn": 2,
+        "fn": 0,
         "tn": 968,
-        "precision": 0.9194,
-        "recall": 0.9661,
-        "f1": 0.9421,
+        "precision": 0.9219,
+        "recall": 1.0,
+        "f1": 0.9593,
         "fpr": 0.0051,
-        "alerts_per_10k": 60.1,
+        "alerts_per_10k": 62.0,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 18,
         "pattern_recall": {
           "chain": {
             "caught": 9,
@@ -1466,9 +1466,9 @@
             "recall": 1.0
           },
           "cross_bank_layering": {
-            "caught": 10,
+            "caught": 11,
             "planted": 11,
-            "recall": 0.909
+            "recall": 1.0
           },
           "cycle": {
             "caught": 7,
@@ -1476,9 +1476,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 4,
+            "caught": 5,
             "planted": 5,
-            "recall": 0.8
+            "recall": 1.0
           },
           "fan_in_chain": {
             "caught": 6,
@@ -1508,19 +1508,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 57,
-        "fp": 5,
-        "fn": 3,
-        "tn": 968,
-        "precision": 0.9194,
-        "recall": 0.95,
-        "f1": 0.9344,
-        "fpr": 0.0051,
-        "alerts_per_10k": 60.0,
-        "rings_detected": 17,
+        "threshold": 0.9772,
+        "tp": 59,
+        "fp": 8,
+        "fn": 1,
+        "tn": 965,
+        "precision": 0.8806,
+        "recall": 0.9833,
+        "f1": 0.9291,
+        "fpr": 0.0082,
+        "alerts_per_10k": 64.9,
+        "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 17,
         "pattern_recall": {
           "chain": {
             "caught": 7,
@@ -1528,9 +1528,9 @@
             "recall": 1.0
           },
           "cross_bank_layering": {
-            "caught": 9,
+            "caught": 10,
             "planted": 10,
-            "recall": 0.9
+            "recall": 1.0
           },
           "cycle": {
             "caught": 8,
@@ -1553,9 +1553,9 @@
             "recall": 1.0
           },
           "sleeper": {
-            "caught": 2,
+            "caught": 3,
             "planted": 4,
-            "recall": 0.5
+            "recall": 0.75
           },
           "small_chain": {
             "caught": 4,
@@ -1570,7 +1570,7 @@
         }
       },
       {
-        "threshold": 0.9857,
+        "threshold": 0.9772,
         "tp": 51,
         "fp": 2,
         "fn": 4,
@@ -1632,19 +1632,19 @@
         }
       },
       {
-        "threshold": 0.9857,
-        "tp": 58,
-        "fp": 1,
-        "fn": 4,
-        "tn": 972,
-        "precision": 0.9831,
-        "recall": 0.9355,
-        "f1": 0.9587,
-        "fpr": 0.001,
-        "alerts_per_10k": 57.0,
+        "threshold": 0.9772,
+        "tp": 60,
+        "fp": 3,
+        "fn": 2,
+        "tn": 970,
+        "precision": 0.9524,
+        "recall": 0.9677,
+        "f1": 0.96,
+        "fpr": 0.0031,
+        "alerts_per_10k": 60.9,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 15,
+        "rings_fully_traced": 16,
         "pattern_recall": {
           "chain": {
             "caught": 8,
@@ -1652,9 +1652,9 @@
             "recall": 1.0
           },
           "cross_bank_layering": {
-            "caught": 8,
+            "caught": 9,
             "planted": 10,
-            "recall": 0.8
+            "recall": 0.9
           },
           "cycle": {
             "caught": 7,
@@ -1662,9 +1662,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 5,
+            "caught": 6,
             "planted": 6,
-            "recall": 0.833
+            "recall": 1.0
           },
           "fan_in_chain": {
             "caught": 6,
@@ -1697,36 +1697,36 @@
   },
   "ablations": {
     "full": {
-      "precision": 0.978,
-      "recall": 0.949,
-      "f1": 0.963,
+      "precision": 0.971,
+      "recall": 0.953,
+      "f1": 0.962,
       "ap": 0.988
     },
     "no_propagation": {
-      "precision": 0.964,
-      "recall": 0.963,
-      "f1": 0.963,
-      "ap": 0.989
+      "precision": 0.978,
+      "recall": 0.953,
+      "f1": 0.965,
+      "ap": 0.988
     },
     "no_device_feature": {
-      "precision": 0.974,
-      "recall": 0.946,
-      "f1": 0.959,
-      "ap": 0.983
+      "precision": 0.973,
+      "recall": 0.942,
+      "f1": 0.957,
+      "ap": 0.984
     }
   },
   "operating_point": {
-    "threshold": 0.9857,
-    "tp": 56,
-    "fp": 3,
-    "fn": 5,
-    "tn": 970,
-    "precision": 0.9492,
-    "recall": 0.918,
-    "f1": 0.9333,
-    "fpr": 0.0031,
-    "alerts_per_10k": 57.1,
-    "rings_detected": 16,
+    "threshold": 0.9772,
+    "tp": 58,
+    "fp": 5,
+    "fn": 3,
+    "tn": 968,
+    "precision": 0.9206,
+    "recall": 0.9508,
+    "f1": 0.9355,
+    "fpr": 0.0051,
+    "alerts_per_10k": 60.9,
+    "rings_detected": 18,
     "rings_total": 18,
     "rings_fully_traced": 16,
     "pattern_recall": {
@@ -1746,9 +1746,9 @@
         "recall": 1.0
       },
       "dormant_burst": {
-        "caught": 3,
+        "caught": 4,
         "planted": 6,
-        "recall": 0.5
+        "recall": 0.667
       },
       "fan_in_chain": {
         "caught": 6,
@@ -1761,9 +1761,9 @@
         "recall": 1.0
       },
       "sleeper": {
-        "caught": 1,
+        "caught": 2,
         "planted": 3,
-        "recall": 0.333
+        "recall": 0.667
       },
       "small_chain": {
         "caught": 4,
@@ -1779,14 +1779,14 @@
   },
   "pattern_aggregate": {
     "chain": {
-      "caught": 197,
+      "caught": 200,
       "planted": 207,
-      "recall": 0.952
+      "recall": 0.966
     },
     "cross_bank_layering": {
-      "caught": 241,
+      "caught": 246,
       "planted": 253,
-      "recall": 0.953
+      "recall": 0.972
     },
     "cycle": {
       "caught": 179,
@@ -1794,14 +1794,14 @@
       "recall": 1.0
     },
     "dormant_burst": {
-      "caught": 97,
+      "caught": 111,
       "planted": 125,
-      "recall": 0.776
+      "recall": 0.888
     },
     "fan_in_chain": {
-      "caught": 148,
+      "caught": 149,
       "planted": 150,
-      "recall": 0.987
+      "recall": 0.993
     },
     "fan_out_cashout": {
       "caught": 49,
@@ -1809,9 +1809,9 @@
       "recall": 0.98
     },
     "sleeper": {
-      "caught": 66,
+      "caught": 68,
       "planted": 77,
-      "recall": 0.857
+      "recall": 0.883
     },
     "small_chain": {
       "caught": 97,
@@ -1833,112 +1833,112 @@
       75,
       90
     ],
-    "threshold_static": 0.7499,
-    "threshold_combined": 0.9857,
+    "threshold_static": 0.7177,
+    "threshold_combined": 0.9772,
     "static": {
-      "precision": 0.974,
+      "precision": 0.971,
       "recall": 0.953,
-      "f1": 0.963,
+      "f1": 0.962,
       "ap": 0.988,
-      "rings_detected": 16.52
+      "rings_detected": 16.64
     },
     "combined": {
-      "precision": 0.957,
-      "recall": 0.954,
-      "f1": 0.955,
-      "ap": 0.983,
-      "rings_detected": 17.6
+      "precision": 0.936,
+      "recall": 0.97,
+      "f1": 0.952,
+      "ap": 0.982,
+      "rings_detected": 17.8
     },
     "sleepers": {
-      "static": 35,
-      "combined": 66,
+      "static": 40,
+      "combined": 68,
       "total": 77
     },
     "per_seed": [
       {
         "static": {
-          "precision": 0.9828,
-          "recall": 0.9344,
-          "f1": 0.958,
-          "rings_detected": 16,
+          "precision": 0.9831,
+          "recall": 0.9508,
+          "f1": 0.9667,
+          "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.9716,
-          "sleepers_caught": 1,
+          "ap": 0.9695,
+          "sleepers_caught": 2,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9492,
-          "recall": 0.918,
-          "f1": 0.9333,
-          "rings_detected": 16,
+          "precision": 0.9206,
+          "recall": 0.9508,
+          "f1": 0.9355,
+          "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9713,
-          "sleepers_caught": 1,
+          "ap": 0.9714,
+          "sleepers_caught": 2,
           "sleepers_total": 3
         }
       },
       {
         "static": {
-          "precision": 0.9831,
+          "precision": 1.0,
           "recall": 0.9667,
-          "f1": 0.9748,
+          "f1": 0.9831,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.9906,
+          "ap": 0.9908,
           "sleepers_caught": 1,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.931,
-          "recall": 0.9,
-          "f1": 0.9153,
+          "precision": 0.918,
+          "recall": 0.9333,
+          "f1": 0.9256,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9804,
+          "ap": 0.9808,
           "sleepers_caught": 3,
           "sleepers_total": 3
         }
       },
       {
         "static": {
-          "precision": 0.9524,
+          "precision": 0.9677,
           "recall": 0.9524,
-          "f1": 0.9524,
+          "f1": 0.96,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.993,
+          "ap": 0.9939,
           "sleepers_caught": 2,
           "sleepers_total": 4
         },
         "combined": {
-          "precision": 0.9683,
-          "recall": 0.9683,
-          "f1": 0.9683,
+          "precision": 0.9538,
+          "recall": 0.9841,
+          "f1": 0.9688,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9683,
+          "ap": 0.9659,
           "sleepers_caught": 3,
           "sleepers_total": 4
         }
       },
       {
         "static": {
-          "precision": 0.9844,
-          "recall": 0.9403,
-          "f1": 0.9618,
-          "rings_detected": 16,
+          "precision": 0.9846,
+          "recall": 0.9552,
+          "f1": 0.9697,
+          "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.992,
-          "sleepers_caught": 0,
+          "ap": 0.9914,
+          "sleepers_caught": 1,
           "sleepers_total": 4
         },
         "combined": {
-          "precision": 0.9437,
-          "recall": 1.0,
-          "f1": 0.971,
+          "precision": 0.9167,
+          "recall": 0.9851,
+          "f1": 0.9496,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.991,
+          "ap": 0.9894,
           "sleepers_caught": 4,
           "sleepers_total": 4
         }
@@ -1950,14 +1950,14 @@
           "f1": 0.9533,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.992,
-          "sleepers_caught": 2,
+          "ap": 0.9902,
+          "sleepers_caught": 3,
           "sleepers_total": 4
         },
         "combined": {
-          "precision": 1.0,
+          "precision": 0.9643,
           "recall": 1.0,
-          "f1": 1.0,
+          "f1": 0.9818,
           "rings_detected": 18,
           "rings_total": 18,
           "ap": 1.0,
@@ -1967,44 +1967,44 @@
       },
       {
         "static": {
-          "precision": 0.9855,
-          "recall": 0.9714,
-          "f1": 0.9784,
+          "precision": 0.9853,
+          "recall": 0.9571,
+          "f1": 0.971,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.9986,
-          "sleepers_caught": 4,
+          "ap": 0.9968,
+          "sleepers_caught": 3,
           "sleepers_total": 4
         },
         "combined": {
-          "precision": 0.9714,
-          "recall": 0.9714,
-          "f1": 0.9714,
+          "precision": 0.8846,
+          "recall": 0.9857,
+          "f1": 0.9324,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9848,
+          "ap": 0.9845,
           "sleepers_caught": 4,
           "sleepers_total": 4
         }
       },
       {
         "static": {
-          "precision": 0.9677,
-          "recall": 0.9677,
-          "f1": 0.9677,
-          "rings_detected": 16,
+          "precision": 0.9538,
+          "recall": 1.0,
+          "f1": 0.9764,
+          "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.991,
-          "sleepers_caught": 0,
+          "ap": 0.9995,
+          "sleepers_caught": 2,
           "sleepers_total": 2
         },
         "combined": {
-          "precision": 0.8824,
-          "recall": 0.9677,
-          "f1": 0.9231,
+          "precision": 0.8592,
+          "recall": 0.9839,
+          "f1": 0.9173,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9728,
+          "ap": 0.9678,
           "sleepers_caught": 2,
           "sleepers_total": 2
         }
@@ -2016,61 +2016,61 @@
           "f1": 0.9444,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9888,
+          "ap": 0.9859,
           "sleepers_caught": 1,
           "sleepers_total": 2
         },
         "combined": {
-          "precision": 0.9286,
-          "recall": 0.963,
-          "f1": 0.9455,
+          "precision": 0.8983,
+          "recall": 0.9815,
+          "f1": 0.9381,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9842,
+          "ap": 0.981,
           "sleepers_caught": 2,
           "sleepers_total": 2
         }
       },
       {
         "static": {
-          "precision": 0.9844,
-          "recall": 0.9545,
-          "f1": 0.9692,
-          "rings_detected": 16,
+          "precision": 0.9697,
+          "recall": 0.9697,
+          "f1": 0.9697,
+          "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.9866,
-          "sleepers_caught": 2,
+          "ap": 0.9917,
+          "sleepers_caught": 3,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9677,
-          "recall": 0.9091,
-          "f1": 0.9375,
+          "precision": 0.9545,
+          "recall": 0.9545,
+          "f1": 0.9545,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.9511,
+          "ap": 0.9485,
           "sleepers_caught": 3,
           "sleepers_total": 3
         }
       },
       {
         "static": {
-          "precision": 0.9841,
-          "recall": 0.9538,
-          "f1": 0.9688,
-          "rings_detected": 17,
+          "precision": 0.9844,
+          "recall": 0.9692,
+          "f1": 0.9767,
+          "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9862,
-          "sleepers_caught": 1,
+          "ap": 0.9873,
+          "sleepers_caught": 3,
           "sleepers_total": 4
         },
         "combined": {
-          "precision": 0.9552,
+          "precision": 0.9412,
           "recall": 0.9846,
-          "f1": 0.9697,
+          "f1": 0.9624,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9906,
+          "ap": 0.9891,
           "sleepers_caught": 3,
           "sleepers_total": 4
         }
@@ -2082,17 +2082,17 @@
           "f1": 0.9565,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9888,
+          "ap": 0.9882,
           "sleepers_caught": 1,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9825,
-          "recall": 0.9492,
-          "f1": 0.9655,
+          "precision": 0.9828,
+          "recall": 0.9661,
+          "f1": 0.9744,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9807,
+          "ap": 0.9814,
           "sleepers_caught": 3,
           "sleepers_total": 3
         }
@@ -2104,17 +2104,17 @@
           "f1": 0.9756,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9982,
+          "ap": 0.9988,
           "sleepers_caught": 2,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9683,
-          "recall": 0.9683,
-          "f1": 0.9683,
+          "precision": 0.9538,
+          "recall": 0.9841,
+          "f1": 0.9688,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9897,
+          "ap": 0.9891,
           "sleepers_caught": 3,
           "sleepers_total": 3
         }
@@ -2126,36 +2126,36 @@
           "f1": 0.9667,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.989,
+          "ap": 0.9893,
           "sleepers_caught": 0,
           "sleepers_total": 2
         },
         "combined": {
-          "precision": 0.9836,
-          "recall": 0.9836,
-          "f1": 0.9836,
+          "precision": 0.9839,
+          "recall": 1.0,
+          "f1": 0.9919,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9995,
+          "ap": 0.9992,
           "sleepers_caught": 2,
           "sleepers_total": 2
         }
       },
       {
         "static": {
-          "precision": 0.9655,
-          "recall": 0.9825,
-          "f1": 0.9739,
+          "precision": 0.9483,
+          "recall": 0.9649,
+          "f1": 0.9565,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.9879,
+          "ap": 0.9925,
           "sleepers_caught": 2,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9821,
-          "recall": 0.9649,
-          "f1": 0.9735,
+          "precision": 0.9492,
+          "recall": 0.9825,
+          "f1": 0.9655,
           "rings_detected": 17,
           "rings_total": 18,
           "ap": 0.9891,
@@ -2165,44 +2165,44 @@
       },
       {
         "static": {
-          "precision": 0.9692,
+          "precision": 0.9403,
           "recall": 0.9844,
-          "f1": 0.9767,
+          "f1": 0.9618,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.9956,
+          "ap": 0.9931,
           "sleepers_caught": 1,
           "sleepers_total": 2
         },
         "combined": {
-          "precision": 0.9836,
-          "recall": 0.9375,
-          "f1": 0.96,
+          "precision": 0.9688,
+          "recall": 0.9688,
+          "f1": 0.9688,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9964,
+          "ap": 0.9948,
           "sleepers_caught": 2,
           "sleepers_total": 2
         }
       },
       {
         "static": {
-          "precision": 0.9672,
-          "recall": 0.9365,
-          "f1": 0.9516,
-          "rings_detected": 16,
+          "precision": 0.9831,
+          "recall": 0.9206,
+          "f1": 0.9508,
+          "rings_detected": 15,
           "rings_total": 18,
-          "ap": 0.9843,
-          "sleepers_caught": 1,
+          "ap": 0.9828,
+          "sleepers_caught": 0,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9231,
-          "recall": 0.9524,
-          "f1": 0.9375,
-          "rings_detected": 17,
+          "precision": 0.9104,
+          "recall": 0.9683,
+          "f1": 0.9385,
+          "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9921,
+          "ap": 0.9923,
           "sleepers_caught": 2,
           "sleepers_total": 3
         }
@@ -2214,39 +2214,39 @@
           "f1": 0.9841,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.996,
+          "ap": 0.9967,
           "sleepers_caught": 2,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9839,
+          "precision": 0.9531,
           "recall": 0.9683,
-          "f1": 0.976,
+          "f1": 0.9606,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.99,
+          "ap": 0.9898,
           "sleepers_caught": 1,
           "sleepers_total": 3
         }
       },
       {
         "static": {
-          "precision": 0.9828,
+          "precision": 0.9661,
           "recall": 0.9344,
-          "f1": 0.958,
+          "f1": 0.95,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9847,
+          "ap": 0.9836,
           "sleepers_caught": 0,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9344,
-          "recall": 0.9344,
-          "f1": 0.9344,
+          "precision": 0.9333,
+          "recall": 0.918,
+          "f1": 0.9256,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9904,
+          "ap": 0.9889,
           "sleepers_caught": 3,
           "sleepers_total": 3
         }
@@ -2258,52 +2258,52 @@
           "f1": 0.9683,
           "rings_detected": 17,
           "rings_total": 18,
-          "ap": 0.9937,
+          "ap": 0.9918,
           "sleepers_caught": 2,
           "sleepers_total": 4
         },
         "combined": {
-          "precision": 0.9667,
-          "recall": 0.9062,
-          "f1": 0.9355,
-          "rings_detected": 17,
+          "precision": 0.9104,
+          "recall": 0.9531,
+          "f1": 0.9313,
+          "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9667,
+          "ap": 0.9611,
           "sleepers_caught": 4,
           "sleepers_total": 4
         }
       },
       {
         "static": {
-          "precision": 0.9821,
-          "recall": 0.9322,
-          "f1": 0.9565,
+          "precision": 0.9818,
+          "recall": 0.9153,
+          "f1": 0.9474,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9881,
+          "ap": 0.9824,
           "sleepers_caught": 1,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9643,
+          "precision": 0.9474,
           "recall": 0.9153,
-          "f1": 0.9391,
+          "f1": 0.931,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9825,
+          "ap": 0.982,
           "sleepers_caught": 3,
           "sleepers_total": 3
         }
       },
       {
         "static": {
-          "precision": 1.0,
-          "recall": 0.9483,
-          "f1": 0.9735,
-          "rings_detected": 16,
+          "precision": 0.9818,
+          "recall": 0.931,
+          "f1": 0.9558,
+          "rings_detected": 15,
           "rings_total": 18,
-          "ap": 1.0,
-          "sleepers_caught": 1,
+          "ap": 0.9976,
+          "sleepers_caught": 0,
           "sleepers_total": 2
         },
         "combined": {
@@ -2312,7 +2312,7 @@
           "f1": 0.9915,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9997,
+          "ap": 1.0,
           "sleepers_caught": 2,
           "sleepers_total": 2
         }
@@ -2324,40 +2324,40 @@
           "f1": 0.9739,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9938,
+          "ap": 0.9983,
           "sleepers_caught": 2,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9194,
-          "recall": 0.9661,
-          "f1": 0.9421,
+          "precision": 0.9219,
+          "recall": 1.0,
+          "f1": 0.9593,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.976,
+          "ap": 0.978,
           "sleepers_caught": 3,
           "sleepers_total": 3
         }
       },
       {
         "static": {
-          "precision": 0.9344,
-          "recall": 0.95,
-          "f1": 0.9421,
-          "rings_detected": 17,
+          "precision": 0.9333,
+          "recall": 0.9333,
+          "f1": 0.9333,
+          "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9503,
+          "ap": 0.9581,
           "sleepers_caught": 2,
           "sleepers_total": 4
         },
         "combined": {
-          "precision": 0.9194,
-          "recall": 0.95,
-          "f1": 0.9344,
-          "rings_detected": 17,
+          "precision": 0.8806,
+          "recall": 0.9833,
+          "f1": 0.9291,
+          "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9542,
-          "sleepers_caught": 2,
+          "ap": 0.9521,
+          "sleepers_caught": 3,
           "sleepers_total": 4
         }
       },
@@ -2368,7 +2368,7 @@
           "f1": 0.9541,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9602,
+          "ap": 0.9608,
           "sleepers_caught": 2,
           "sleepers_total": 3
         },
@@ -2378,7 +2378,7 @@
           "f1": 0.9444,
           "rings_detected": 16,
           "rings_total": 18,
-          "ap": 0.9793,
+          "ap": 0.9797,
           "sleepers_caught": 2,
           "sleepers_total": 3
         }
@@ -2390,17 +2390,17 @@
           "f1": 0.9375,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9906,
+          "ap": 0.9874,
           "sleepers_caught": 2,
           "sleepers_total": 3
         },
         "combined": {
-          "precision": 0.9831,
-          "recall": 0.9355,
-          "f1": 0.9587,
+          "precision": 0.9524,
+          "recall": 0.9677,
+          "f1": 0.96,
           "rings_detected": 18,
           "rings_total": 18,
-          "ap": 0.9906,
+          "ap": 0.9899,
           "sleepers_caught": 3,
           "sleepers_total": 3
         }
@@ -2613,22 +2613,22 @@
   "ledger": {
     "algorithm": "sha256 over canonical JSON, chained through prev",
     "model_version": "mulegraph-1.0",
-    "records": 59,
+    "records": 63,
     "verification": {
       "ok": true,
       "broken_at": null,
       "reason": null,
-      "checked": 59
+      "checked": 63
     }
   },
   "cases": {
     "summary": {
       "total": 242,
-      "confirmed": 89,
-      "dismissed": 56,
-      "escalated": 97,
+      "confirmed": 86,
+      "dismissed": 41,
+      "escalated": 115,
       "dismissed_that_were_mules": 0,
-      "confirmed_that_were_clean": 35,
+      "confirmed_that_were_clean": 36,
       "policy": "reviewer uses reason codes, account type, tenure and settlement cadence; ground truth is never read"
     },
     "weekly": {
@@ -2636,41 +2636,41 @@
         {
           "week": 1,
           "decisions": 60,
-          "dismissed": 17,
-          "hard_negatives_cumulative": 17,
-          "threshold": 0.5496,
-          "precision": 0.889,
-          "recall": 0.968,
-          "f1": 0.926
+          "dismissed": 12,
+          "hard_negatives_cumulative": 12,
+          "threshold": 0.7403,
+          "precision": 0.984,
+          "recall": 0.96,
+          "f1": 0.972
         },
         {
           "week": 2,
           "decisions": 60,
-          "dismissed": 21,
-          "hard_negatives_cumulative": 38,
-          "threshold": 0.7255,
-          "precision": 0.968,
-          "recall": 0.96,
-          "f1": 0.964
+          "dismissed": 17,
+          "hard_negatives_cumulative": 29,
+          "threshold": 0.9111,
+          "precision": 0.992,
+          "recall": 0.952,
+          "f1": 0.971
         },
         {
           "week": 3,
           "decisions": 60,
-          "dismissed": 17,
-          "hard_negatives_cumulative": 55,
-          "threshold": 0.9201,
+          "dismissed": 12,
+          "hard_negatives_cumulative": 41,
+          "threshold": 0.9128,
           "precision": 1.0,
-          "recall": 0.943,
-          "f1": 0.971
+          "recall": 0.952,
+          "f1": 0.975
         },
         {
           "week": 4,
           "decisions": 62,
-          "dismissed": 1,
-          "hard_negatives_cumulative": 56,
-          "threshold": 0.8217,
-          "precision": 0.992,
-          "recall": 0.96,
+          "dismissed": 0,
+          "hard_negatives_cumulative": 41,
+          "threshold": 0.9128,
+          "precision": 1.0,
+          "recall": 0.952,
           "f1": 0.975
         }
       ],
@@ -2682,7 +2682,7 @@
       "note": "Each week adds that week's dismissals to the training set as hard negatives, refits, and re-picks the threshold on a calibration seed for a 0.90 precision target. Precision and recall are measured on two held-out seeds at that week's threshold."
     },
     "feedback": {
-      "hard_negatives": 56,
+      "hard_negatives": 41,
       "evaluated_on": [
         5,
         6,
@@ -2709,18 +2709,18 @@
         27,
         28
       ],
-      "queue_threshold": 0.4929,
+      "queue_threshold": 0.4886,
       "before": {
-        "precision": 0.864,
+        "precision": 0.885,
         "recall": 0.977,
-        "f1": 0.916,
-        "fp": 9.667
+        "f1": 0.928,
+        "fp": 8.0
       },
       "after": {
-        "precision": 0.873,
-        "recall": 0.976,
-        "f1": 0.921,
-        "fp": 8.917
+        "precision": 0.89,
+        "recall": 0.977,
+        "f1": 0.93,
+        "fp": 7.583
       },
       "note": "Dismissed cases are added as labelled negatives (weight 4) and the model is refitted. Measured at the queue threshold on held-out seeds, excluding the display seed whose dismissals became the training data."
     }
