@@ -392,9 +392,11 @@ def build():
     text(s, 7.18, 3.8, 5.1, 2.3,
          [("%s: %d of %d caught (%.0f%%)" % (k.replace("_", " "), c, n, r * 100),
            {"size": 12.5, "color": INK2, "space_after": 8}) for r, k, c, n in worst] +
-         [("Dormant-burst and sleeper rings still slip through when the money simply stops. "
-           "Collection agents remain the bulk of false positives; the model sees a collector and a "
-           "mule the same way until settlement cadence is a feature.", {"size": 11.5, "color": MUTED})])
+         [("Dormant burst was the worst pattern because the dormancy feature needed a 45-day gap that no "
+           "planted ring has; grading it moved the pattern from 77.6%% to %.1f%% and precision from 0.957 to %.3f. "
+           "Collection agents remain the bulk of false positives." % (100.0 * pat["dormant_burst"][0] / pat["dormant_burst"][1],
+                                                                       ho["precision"]["mean"]),
+           {"size": 11.5, "color": MUTED})])
     footer(s, "Everything above is reproducible from the repo: github.com/Harshit-shrivastav/mulegraph")
     notes(s, "Scale is linear and the console is static. The three known weaknesses are named with their "
              "measured recall, which is what a reviewer should trust more than a perfect score.")
