@@ -183,7 +183,10 @@ def compute(accounts, txns, window_days):
             "thin_kyc": 1.0 if a["kyc"] == "minimal" else 0.0,
             "young": 1.0 / (1.0 + a["age_days"] / 60.0),
             "cross_bank": math.log1p(max(0, len(party_banks.get(aid, ())) - 1)),
-            "dormant_wake": 1.0 if (gap_days >= 45 and burst >= 10) else 0.0,
+            # Dormancy is a shape, not a switch: a month of silence followed by a
+            # burst. The earlier binary (gap >= 45 days and burst >= 10) never fired
+            # on any planted dormant-burst ring, so it was a dead feature.
+            "dormant_wake": round(min(1.0, gap_days / 30.0) * min(1.0, burst / 8.0), 4),
             "counterparty_focus": round(focus, 4),
             "_raw": {
                 "in_amt": int(ia),
