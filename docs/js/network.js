@@ -195,7 +195,10 @@
     if (!built || !built.labelG) return;
     while (built.labelG.firstChild) built.labelG.removeChild(built.labelG.firstChild);
     if (!showLabels) return;
-    lastClusters.slice(0, 12).forEach((c, k) => {
+    // clusters that share one knot of the layout get one shared label, so the
+    // picture reads as rings rather than a wall of text
+    const groups = [];
+    lastClusters.slice(0, 14).forEach((c, k) => {
       let cx = 0, cy = 0, n = 0;
       c.members.forEach((i) => {
         const node = built.byIdx.get(i);
@@ -204,17 +207,25 @@
       });
       if (!n) return;
       cx /= n; cy /= n;
-      let maxY = -1e9, maxX = -1e9;
-      c.members.forEach((i) => {
-        const node = built.byIdx.get(i);
-        if (!node) return;
-        maxY = Math.max(maxY, node.y); maxX = Math.max(maxX, node.x);
-      });
+      const g = groups.find((q) => Math.hypot(q.cx - cx, q.cy - cy) < 16);
+      if (g) {
+        g.ids.push(k + 1); g.size += c.size; g.n += 1;
+        g.cx = (g.cx * (g.n - 1) + cx) / g.n;
+        g.cy = (g.cy * (g.n - 1) + cy) / g.n;
+        g.maxY = Math.max(g.maxY, cy);
+      } else {
+        groups.push({ cx: cx, cy: cy, maxY: cy, ids: [k + 1], size: c.size, n: 1 });
+      }
+    });
+    groups.forEach((g) => {
       const t = el("text", {
-        x: cx, y: maxY + 4.2, "text-anchor": "middle", "font-size": "3.1",
-        fill: "#5f6b7a", "font-family": "-apple-system, Segoe UI, Arial, sans-serif",
+        x: g.cx, y: g.maxY + 4.4, "text-anchor": "middle", "font-size": "3.0",
+        fill: "#39424e", stroke: "#ffffff", "stroke-width": "0.7",
+        "paint-order": "stroke", "font-family": "-apple-system, Segoe UI, Arial, sans-serif",
       });
-      t.textContent = "C" + (k + 1) + " \u00b7 " + c.size + " accounts";
+      t.textContent = g.ids.length === 1
+        ? "C" + g.ids[0] + " \u00b7 " + g.size + " accounts"
+        : g.ids.length + " rings \u00b7 " + g.size + " accounts";
       built.labelG.appendChild(t);
     });
   }
