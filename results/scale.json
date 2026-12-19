@@ -1,0 +1,18 @@
+{
+  "accounts": 4666,
+  "transactions": 84722,
+  "rings_total": 72,
+  "rings_detected": 71,
+  "rings_fully_traced": 64,
+  "precision": 0.9433,
+  "recall": 0.9549,
+  "f1": 0.9491,
+  "threshold": 0.9759,
+  "seed": 4,
+  "settings": {
+    "n_individuals": 4000,
+    "n_merchants": 300,
+    "rings_per_pattern": 8
+  },
+  "note": "one seed at 4.5x the demo size; the model is refitted on calibration seeds at the same size"
+}
