@@ -70,7 +70,7 @@ async function main() {
   await shot("MuleGraph: cross-bank mule network detection. A synthetic consortium of "
     + D.accounts.length + " accounts, " + D.meta.n_txns + " transactions and six banks.", 1200);
   await shot("At the alert threshold the flagged accounts form clusters. Each knot is one detected ring: "
-    + ho.rings_detected.mean.toFixed(0) + " of 18 planted rings found, averaged over seven held-out seeds.", 900);
+    + ho.rings_detected.mean.toFixed(1) + " of 18 planted rings found, averaged over " + ho.seeds.length + " held-out seeds.", 900);
   await js("document.getElementById('chip-truth').click()");
   await shot("Ground truth overlay: green marks the accounts actually planted as mules, orange is the watchlist band.", 900);
   await js("document.getElementById('chip-truth').click(); document.getElementById('chip-all').click()");
@@ -105,7 +105,7 @@ async function main() {
   await js("location.hash='#/metrics'");
   await sleep(900);
   await shot("Measured on a held-out seed: " + pc(ho.precision.mean) + " precision, " + pc(ho.recall.mean)
-    + " recall averaged over seven seeds; " + pc(m.at_operating_point.precision) + " and "
+    + " recall averaged over " + ho.seeds.length + " seeds; " + pc(m.at_operating_point.precision) + " and "
     + pc(m.at_operating_point.recall) + " on the seed on screen.", 1100);
   const move = async (idx, text) => {
     await js(`(function(){var s=document.getElementById('mthr'); s.value='${idx}'; s.dispatchEvent(new Event('input'));})()`);
@@ -114,12 +114,12 @@ async function main() {
   await move(40, "Lower the threshold and the trade-off is immediate: more rings caught, more legitimate accounts pulled in.");
   await move(30, "Further down, recall climbs and false positives climb with it. The reviewer's cost is visible, not hidden.");
   await js("window.scrollTo(0, 1500)");
-  await shot("Temporal model, same seven held-out seeds: sleepers caught go from " + tp.sleepers.static
+  await shot("Temporal model, same " + ho.seeds.length + " held-out seeds: sleepers caught go from " + tp.sleepers.static
     + " of " + tp.sleepers.total + " to " + tp.sleepers.combined + ", at "
     + (tp.static.precision - tp.combined.precision).toFixed(3) + " points of precision.", 1000);
   await js("window.scrollTo(0, 2050)");
-  await shot("Typology matching over ring embeddings: top-1 " + pc(ty.held_out.top1) + ", top-3 "
-    + pc(ty.held_out.top3) + " over " + ty.held_out.rings + " rings, with the confusions printed.", 1000);
+  await shot("Typology: ten behavioural features reach " + pc(ty.hand_features.top1) + " top-1, the structural embedding "
+    + pc(ty.structural_embedding.top1) + ", the two mixed reach " + pc(ty.held_out.top1) + " over " + ty.held_out.rings + " rings.", 1000);
   await js("window.scrollTo(0, 2600)");
   await shot("And where it fails, by pattern, with the measured recall next to each name.", 900);
   await send("Page.navigate", { url: DEMO });

@@ -36,6 +36,17 @@ def metrics():
         return json.load(fh)
 
 
+def scale_check():
+    path = os.path.join(ROOT, "results", "scale.json")
+    if not os.path.exists(path):
+        return {"precision": 0.0, "recall": 0.0}
+    with open(path) as fh:
+        return json.load(fh)
+
+
+SCALE_CHECK = scale_check()
+
+
 def slide(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     bg = s.shapes.add_shape(1, 0, 0, Inches(W), Inches(H))
@@ -143,7 +154,8 @@ def build():
         ("%.1f%% precision  \u00b7  %.1f%% recall  \u00b7  %.1f%% false positive rate"
          % (ho["precision"]["mean"] * 100, ho["recall"]["mean"] * 100, ho["fpr"]["mean"] * 100),
          {"size": 15, "bold": True}),
-        ("Measured on seven held-out synthetic seeds the model never saw", {"size": 13, "color": MUTED, "space_after": 0}),
+        ("Measured on %d held-out synthetic seeds the model never saw, 95%% intervals in the table" % len(ho["seeds"]),
+         {"size": 13, "color": MUTED, "space_after": 0}),
     ])
     picture(s, os.path.join(HERE, "assets", "network.png"), 7.55, 1.15, 5.05, 3.23)
     text(s, 7.55, 4.5, 5.05, 0.9, [("Synthetic consortium, 1,034 accounts, 27,319 transactions, "
@@ -271,11 +283,11 @@ def build():
         x += bw + 0.26
 
     stats = [
-        (f"{ho['precision']['mean']*100:.1f}%", "precision"),
-        (f"{ho['recall']['mean']*100:.1f}%", "recall"),
-        (f"{ho['f1']['mean']:.3f}", "F1"),
+        (f"{ho['precision']['mean']*100:.1f}%", "precision \u00b1 %.1f" % (ho['precision']['ci95']*100)),
+        (f"{ho['recall']['mean']*100:.1f}%", "recall \u00b1 %.1f" % (ho['recall']['ci95']*100)),
+        (f"{ho['f1']['mean']:.3f}", "F1 \u00b1 %.3f" % ho['f1']['ci95']),
         (f"{ap:.3f}", "average precision"),
-        (f"{ho['rings_detected']['mean']:.0f}/18", "rings found"),
+        (f"{ho['rings_detected']['mean']:.1f}/18", "rings found \u00b1 %.1f" % ho['rings_detected']['ci95']),
     ]
     x = M
     for val, lab in stats:
@@ -283,11 +295,14 @@ def build():
         text(s, x, 3.92, 2.3, 0.3, [(lab, {"size": 12, "color": MUTED})])
         x += 2.32
 
+    ab = m["ablations"]
     text(s, M, 4.55, 5.6, 1.9, [
-        ("Held-out seeds 4-10, threshold fixed on seeds 1-3.", {"size": 13.5, "bold": True}),
-        ("The model, the scaler and the operating point never see an evaluation seed. "
-         "Ablations are published with the run: network propagation does not move F1 at this "
-         "operating point (0.962 with, 0.962 without), and that is reported rather than hidden.",
+        ("%d held-out seeds (%d-%d), thresholds fixed on seeds 1-3. Intervals are 95%% t-intervals across seeds."
+         % (len(ho["seeds"]), ho["seeds"][0], ho["seeds"][-1]), {"size": 13, "bold": True}),
+        ("Ablations ship with the run: network propagation does not move F1 (%.3f with, %.3f without) and "
+         "average precision moves %.3f; dropping the device-sharing feature costs %.3f of F1. Reported, not hidden."
+         % (ab["full"]["f1"], ab["no_propagation"]["f1"], abs(ab["full"]["ap"] - ab["no_propagation"]["ap"]),
+            abs(ab["full"]["f1"] - ab["no_device_feature"]["f1"])),
          {"size": 12.5, "color": INK2}),
     ])
     picture(s, os.path.join(HERE, "assets", "account.png"), 6.6, 4.5, 6.0, 2.6)
@@ -339,15 +354,15 @@ def build():
     s = slide(prs)
     kicker(s, "Scalability and future scope")
     title(s, "Built to scale sideways, with the hard cases named")
-    stats = [("1,034", "accounts scored in a run"), ("27,319", "transactions in the graph"),
-             ("~35 s", "full generate, score and measure"), ("15", "features per account")]
+    stats = [("1,034", "accounts in the demo run"), ("4,666", "accounts in the scale check"),
+             ("71/72", "rings found in the scale check"), ("15", "features per account")]
     x = M
     for val, lab in stats:
         text(s, x, 1.95, 2.9, 0.6, [(val, {"size": 28, "bold": True})])
         text(s, x, 2.55, 2.9, 0.3, [(lab, {"size": 12, "color": MUTED})])
         x += 3.0
 
-    card(s, M, 3.15, 5.85, 3.2)
+    card(s, M, 3.15, 5.85, 3.45)
     text(s, M + 0.28, 3.35, 5.2, 0.4, [("Scale path", {"size": 15, "bold": True, "color": MUTED, "caps": True})])
     text(s, M + 0.28, 3.8, 5.3, 2.3, [
         ("Scoring is one pass over the ledger, so it grows linearly with transactions per day.",
@@ -357,10 +372,15 @@ def build():
         ("Consortium node exchanges only risk vectors and cluster ids, so a bank never ships customer "
          "data to another bank.", {"size": 12.5, "color": INK2, "space_after": 8}),
         ("The analyst console is static files: no per-user compute to scale.",
-         {"size": 12.5, "color": INK2}),
+         {"size": 12.5, "color": INK2, "space_after": 8}),
+        ("Measured at %.1fx the size: %s accounts, %.3f precision, %.3f recall, %d of %d rings in about "
+         "three minutes on one core."
+         % (SCALE_CHECK["accounts"] / 1034.0, "{:,}".format(SCALE_CHECK["accounts"]),
+            SCALE_CHECK["precision"], SCALE_CHECK["recall"], SCALE_CHECK["rings_detected"],
+            SCALE_CHECK["rings_total"]), {"size": 12, "color": INK2}),
     ])
 
-    card(s, 6.9, 3.15, 5.7, 3.2)
+    card(s, 6.9, 3.15, 5.7, 3.45)
     text(s, 7.18, 3.35, 5.0, 0.4, [("Where it still fails, by pattern", {"size": 15, "bold": True, "color": MID, "caps": True})])
     pat = {}
     for row in ho["per_seed"]:
@@ -439,8 +459,9 @@ def build():
         text(s, M + 2.75, yy, 1.6, 0.32, [(b, {"size": 12.5, "bold": bold, "color": INK if bold else INK2})])
         text(s, M + 4.35, yy, 1.6, 0.32, [(c, {"size": 12.5, "bold": True, "color": CLEAN if not bold else INK})])
         yy += 0.42
-    text(s, M + 0.25, 4.85, 5.9, 0.5, [("Held-out seeds 4-10, thresholds fixed on seeds 1-3. Both columns are the "
-                                       "same seven worlds.", {"size": 11, "color": MUTED})])
+    text(s, M + 0.25, 4.85, 5.9, 0.5, [("Held-out seeds %d-%d, thresholds fixed on seeds 1-3. Both columns are the "
+                                       "same %d worlds." % (ho["seeds"][0], ho["seeds"][-1], len(ho["seeds"])),
+                                       {"size": 11, "color": MUTED})])
     text(s, 7.5, 1.95, 5.1, 3.6, [
         ("How it works", {"size": 16.5, "bold": True, "space_after": 8}),
         ("Score every account at five checkpoints (day 30, 45, 60, 75, 90) on a trailing 30-day window, "
@@ -517,15 +538,18 @@ def build():
     card(s, M, 1.95, 5.9, 3.1)
     text(s, M + 0.25, 2.1, 5.4, 0.35, [("Ring embedding to typology", {"size": 15, "bold": True})])
     text(s, M + 0.25, 2.55, 5.4, 2.8, [
-        ("Each cluster becomes one vector (size, bank spread, fan-in and fan-out, hold time, structuring "
-         "share, device overlap) and is matched by cosine similarity to prototypes built on seeds 1-3.",
-         {"size": 12, "color": INK2, "space_after": 8}),
-        ("Top-1 %.1f%%, top-3 %.1f%% over %d held-out rings."
-         % (ty["held_out"]["top1"] * 100, ty["held_out"]["top3"] * 100, ty["held_out"]["rings"]),
-         {"size": 13, "bold": True, "space_after": 8}),
-        ("It is good at cycles and cash-out fans and bad at telling a chain from a fan-in chain, which "
-         "share a shape. The confusion is printed on the metrics screen rather than hidden.",
-         {"size": 12, "color": INK2}),
+        ("Two descriptions of the same ring: ten behavioural features (hold time, pass-through, structuring "
+         "share), and a structural role embedding that gives every account a vector from the graph around it "
+         "(degree at one and two hops, reciprocity, whether its counterparties trade with each other).",
+         {"size": 11.5, "color": INK2, "space_after": 6}),
+        ("Ten features alone: top-1 %.1f%%. Embedding alone: %.1f%%. Mixed at %.2f, chosen on the calibration "
+         "seeds: top-1 %.1f%%, top-3 %.1f%% over %d held-out rings."
+         % (ty["hand_features"]["top1"] * 100, ty["structural_embedding"]["top1"] * 100, ty["hand_weight"],
+            ty["held_out"]["top1"] * 100, ty["held_out"]["top3"] * 100, ty["held_out"]["rings"]),
+         {"size": 12, "bold": True, "space_after": 6}),
+        ("Fan-in chains are still the weak pattern: they look like a dormant burst until you know which "
+         "account the money reached first. That is printed on the metrics screen, not smoothed over.",
+         {"size": 11.5, "color": INK2}),
     ])
     card(s, 6.8, 1.95, 5.8, 3.1)
     text(s, 7.05, 2.1, 5.3, 0.35, [("Consortium payload, on the wire", {"size": 15, "bold": True})])
