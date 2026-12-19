@@ -15,7 +15,7 @@ import math
 import os
 import time
 
-from . import evaluate, features, layout, score, synth
+from . import cases, evaluate, features, layout, ledger, score, synth, temporal, typology
 
 CALIB_SEEDS = [1, 2, 3]
 EVAL_SEEDS = [4, 5, 6, 7, 8, 9, 10]
@@ -45,6 +45,53 @@ def score_all(world, feats, model, mean, std, alpha, drop=()):
     neigh = score.neighbor_risk(base, world.txns)
     final = score.propagate(base, neigh, alpha)
     return base, final, neigh, rows
+
+
+_TEMP = {}
+
+
+def fit_temporal(calib):
+    """Train the 30-day window model on calibration seeds, pooled over checkpoints."""
+    rows, labels = [], []
+    for _, world, _ in calib:
+        for _, sub in temporal.windows(world.txns):
+            f = features.compute(world.accounts, sub, temporal.WINDOW_DAYS)
+            for a in sorted(world.accounts):
+                rows.append(f[a])
+                labels.append(world.accounts[a]["label"])
+    mean, std = score.fit_scaler(rows)
+    model = score.fit_logreg([score.standardize(r, mean, std) for r in rows], labels)
+    _TEMP["model"], _TEMP["mean"], _TEMP["std"] = model, mean, std
+    return {"rows": len(rows), "positives": sum(labels)}
+
+
+def temporal_scores(seed):
+    """Peak 30-day-window score per account, and the checkpoint day it peaked at."""
+    if seed in _TEMP:
+        return _TEMP[seed]
+    world, _, _ = build(seed)
+    aids = sorted(world.accounts)
+    peaks = {a: 0.0 for a in aids}
+    days = {}
+    for c, sub in temporal.windows(world.txns):
+        f = features.compute(world.accounts, sub, temporal.WINDOW_DAYS)
+        zs = score.logits(_TEMP["model"], [score.standardize(f[a], _TEMP["mean"], _TEMP["std"]) for a in aids])
+        for a, z in zip(aids, zs):
+            p = score.sigmoid(z)
+            if p > peaks[a]:
+                peaks[a] = p
+                days[a] = c
+    _TEMP[seed] = (peaks, days)
+    return peaks, days
+
+
+def both_scores(seed, model, mean, std, alpha):
+    """Static (90-day) scores and combined (static vs peak temporal) scores for one seed."""
+    world, feats, _ = build(seed)
+    _, stat, _, _ = score_all(world, feats, model, mean, std, alpha)
+    peaks, _ = temporal_scores(seed)
+    comb = {a: max(stat[a], peaks.get(a, 0.0)) for a in stat}
+    return world, stat, comb
 
 
 def labels_of(world):
@@ -111,9 +158,11 @@ def focus_set(scores, threshold, factor=0.5):
     return {a for a, s in scores.items() if s >= factor * threshold}
 
 
-def payload(seed, model, mean, std, alpha, chosen, with_layout=True):
+def payload(seed, model, mean, std, alpha, chosen, with_layout=True, protos=None):
     world, feats, meta = build(seed)
-    base, final, neigh, rows = score_all(world, feats, model, mean, std, alpha)
+    base, final_static, neigh, rows = score_all(world, feats, model, mean, std, alpha)
+    peaks, peak_days = temporal_scores(seed)
+    final = {a: max(final_static[a], peaks.get(a, 0.0)) for a in final_static}
     labels = labels_of(world)
     aids = sorted(world.accounts)
     index = {a: i for i, a in enumerate(aids)}
@@ -136,6 +185,9 @@ def payload(seed, model, mean, std, alpha, chosen, with_layout=True):
             "kyc": acc["kyc"],
             "device": acc["device"],
             "score": round(final[a], 4),
+            "static_score": round(final_static[a], 4),
+            "temporal_score": round(peaks.get(a, 0.0), 4),
+            "temporal_day": peak_days.get(a),
             "base_score": round(base[a], 4),
             "neighbor_risk": round(neigh[a], 4),
             "label": acc["label"],
@@ -166,6 +218,9 @@ def payload(seed, model, mean, std, alpha, chosen, with_layout=True):
             "inflow": sum(world.accounts[m] and feats[m]["_raw"]["in_amt"] for m in c["members"]),
             "banks": sorted({world.accounts[m]["bank"] for m in c["members"]}),
             "planted": sum(1 for m in c["members"] if world.accounts[m]["label"]),
+            "typology": (typology.classify(
+                typology.ring_vector([aids[i] for i in members], feats, world.accounts), protos)[:3]
+                if protos else []),
         })
 
     fps = [a for a in aids if final[a] >= chosen and not labels[a]]
@@ -184,6 +239,21 @@ def payload(seed, model, mean, std, alpha, chosen, with_layout=True):
         "near_misses": [{"i": index[a], "kind": world.accounts[a]["kind"],
                          "score": round(final[a], 3)} for a in near],
     }
+
+    case_block = cases.build(accounts, chosen)
+    case_block["dismissed_ids"] = cases.hard_negatives(case_block)
+
+    # ---- tamper-evident decision records for every alert raised at this cut
+    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    raw_records = []
+    for a in sorted(flagged, key=lambda x: -final[x]):
+        idx_a = index[a]
+        raw_records.append(ledger.make_record(
+            0, ts, a, ledger.MODEL_VERSION, chosen, final[a],
+            "flagged" if final[a] >= chosen else "watchlist",
+            accounts[idx_a]["reasons"], {k: v for k, v in feats[a].items() if k != "_raw"}))
+    chain = ledger.build(raw_records)
+    chain_ok = ledger.verify(chain)
 
     sweep = evaluate.sweep(final, labels, world.rings, n_points=60)
     ap = evaluate.average_precision(final, labels)
@@ -211,6 +281,13 @@ def payload(seed, model, mean, std, alpha, chosen, with_layout=True):
         "rings": rings,
         "clusters": cluster_rows,
         "metrics": {"sweep": sweep, "ap": ap, "at_operating_point": at, "failure": failure},
+        "cases": case_block,
+        "ledger": {
+            "model_version": ledger.MODEL_VERSION,
+            "algorithm": "sha256 over canonical JSON, chained through prev",
+            "records": chain,
+            "verification": chain_ok,
+        },
     }
 
     if with_layout:
@@ -255,27 +332,38 @@ def main():
             labels.append(world.accounts[a]["label"])
     model = score.fit_logreg(rows, labels)
     print("model fitted on %d accounts (%d planted)" % (len(rows), sum(labels)))
+    tinfo = fit_temporal(calib)
+    protos = typology.prototypes([(w, f) for _, w, f in calib])
+    print("typology prototypes built for %d patterns" % len(protos))
+    print("temporal window model fitted on %d rows (%d positives) over checkpoints %s"
+          % (tinfo["rows"], tinfo["positives"], temporal.CHECKPOINTS))
 
     # pick propagation strength and threshold on calibration data only
     best = None
     for alpha in ALPHAS:
-        f1s, rows_at = [], []
-        for _, world, feats in calib:
-            base, final, neigh, _ = score_all(world, feats, model, mean, std, alpha)
+        f1s, rows_at, static_at = [], [], []
+        for s_cal, world, feats in calib:
+            _, stat, neigh, _ = score_all(world, feats, model, mean, std, alpha)
+            peaks, _ = temporal_scores(s_cal)
+            comb = {a: max(stat[a], peaks.get(a, 0.0)) for a in stat}
             lab = labels_of(world)
-            r = evaluate.best_threshold(final, lab, world.rings)
+            r = evaluate.best_threshold(comb, lab, world.rings)
+            rs = evaluate.best_threshold(stat, lab, world.rings)
             f1s.append(r["f1"])
             rows_at.append(r)
+            static_at.append(rs)
         mean_f1 = sum(f1s) / len(f1s)
         if best is None or mean_f1 > best[1]:
-            best = (alpha, mean_f1, rows_at)
+            best = (alpha, mean_f1, rows_at, static_at)
     alpha = best[0]
     chosen = sum(r["threshold"] for r in best[2]) / len(best[2])
-    print("alpha=%.1f  calibration mean F1=%.3f  threshold=%.3f" % (alpha, best[1], chosen))
+    chosen_static = sum(r["threshold"] for r in best[3]) / len(best[3])
+    print("alpha=%.1f  calibration combined F1=%.3f  combined threshold=%.3f  static threshold=%.3f"
+          % (alpha, best[1], chosen, chosen_static))
 
     if args.seed is not None:
         data, world, feats, final, lab, at = payload(
-            args.seed, model, mean, std, alpha, chosen, with_layout=not args.no_layout)
+            args.seed, model, mean, std, alpha, chosen, with_layout=not args.no_layout, protos=protos)
         print(json.dumps(at, indent=2)[:1500])
         return
 
@@ -328,7 +416,7 @@ def main():
 
     display_seed = EVAL_SEEDS[0]
     data, world, feats, final, lab, at = payload(
-        display_seed, model, mean, std, alpha, chosen, with_layout=not args.no_layout)
+        display_seed, model, mean, std, alpha, chosen, with_layout=not args.no_layout, protos=protos)
 
     # held-out aggregate across every evaluation seed
     per_seed = []
@@ -338,11 +426,10 @@ def main():
             per_seed.append(at)
             aps.append(evaluate.average_precision(final, lab))
             continue
-        w2, f2, _ = build(s)
-        _, fin2, _, _ = score_all(w2, f2, model, mean, std, alpha)
+        w2, _, comb2 = both_scores(s, model, mean, std, alpha)
         lab2 = labels_of(w2)
-        per_seed.append(evaluate.at_threshold(fin2, lab2, chosen, w2.rings))
-        aps.append(evaluate.average_precision(fin2, lab2))
+        per_seed.append(evaluate.at_threshold(comb2, lab2, chosen, w2.rings))
+        aps.append(evaluate.average_precision(comb2, lab2))
 
     def agg(field):
         vals = [r[field] for r in per_seed]
@@ -360,6 +447,155 @@ def main():
     }
     data["metrics"]["ablations"] = ablations
 
+    # ---- typology matching accuracy on held-out seeds
+    held_worlds = [(build(s)[0], build(s)[1]) for s in EVAL_SEEDS]
+    typo = typology.evaluate(held_worlds, protos)
+    data["typology"] = {
+        "prototypes": {k: len(v) for k, v in protos.items()},
+        "prototype_count": len(protos),
+        "held_out": typo,
+        "note": "Prototypes are centroids of ring vectors from seeds 1-3. Accuracy is measured on every "
+                "planted ring in seeds 4-10, including the rings the detector missed.",
+    }
+    print("typology: top1 %.3f  top3 %.3f over %d held-out rings" % (typo["top1"], typo["top3"], typo["rings"]))
+
+    # ---- weekly recalibration with a week of analyst decisions
+    items = data["cases"]["items"]
+    weeks = 4
+    chunk = max(1, len(items) // weeks)
+    dismissed_acc = []
+    weekly = []
+    for wk in range(weeks):
+        part = items[wk * chunk:(wk + 1) * chunk] if wk < weeks - 1 else items[wk * chunk:]
+        dismissed_acc += [c["account_id"] for c in part if c["status"] == cases.DISMISS]
+        rows_w, labels_w = list(rows), list(labels)
+        for aid in dismissed_acc:
+            r = score.standardize(feats[aid], mean, std)
+            for _ in range(4):
+                rows_w.append(r)
+                labels_w.append(0)
+        m_w = score.fit_logreg(rows_w, labels_w)
+        # recalibrate the threshold on the calibration seeds for a 0.90 precision target
+        w_cal, f_cal, _ = build(CALIB_SEEDS[0])
+        fin_cal = score_all(w_cal, f_cal, m_w, mean, std, alpha)[1]
+        pick = evaluate.best_threshold(fin_cal, labels_of(w_cal), w_cal.rings, target_precision=0.90)
+        if pick is None:
+            pick = evaluate.best_threshold(fin_cal, labels_of(w_cal), w_cal.rings)
+        thr_w = pick["threshold"]
+        p_, r_, f_ = [], [], []
+        for s2 in (5, 6):
+            w3, f3, _ = build(s2)
+            lab3 = labels_of(w3)
+            fin3 = score_all(w3, f3, m_w, mean, std, alpha)[1]
+            row = evaluate.at_threshold(fin3, lab3, thr_w, w3.rings)
+            p_.append(row["precision"]); r_.append(row["recall"]); f_.append(row["f1"])
+        weekly.append({
+            "week": wk + 1,
+            "decisions": len(part),
+            "dismissed": sum(1 for c in part if c["status"] == cases.DISMISS),
+            "hard_negatives_cumulative": len(dismissed_acc),
+            "threshold": round(thr_w, 4),
+            "precision": round(sum(p_) / len(p_), 3),
+            "recall": round(sum(r_) / len(r_), 3),
+            "f1": round(sum(f_) / len(f_), 3),
+        })
+        print("week %d: %d decisions, %d dismissals cum, threshold %.3f, P %.3f R %.3f" % (
+            wk + 1, len(part), len(dismissed_acc), thr_w, weekly[-1]["precision"], weekly[-1]["recall"]))
+    data["cases"]["weekly"] = {
+        "weeks": weekly,
+        "evaluated_on": [5, 6],
+        "target_precision": 0.90,
+        "note": "Each week adds that week's dismissals to the training set as hard negatives, refits, and "
+                "re-picks the threshold on a calibration seed for a 0.90 precision target. Precision and "
+                "recall are measured on two held-out seeds at that week's threshold.",
+    }
+
+    # ---- temporal before / after on the same held-out seeds
+    temp_rows = []
+    for s2 in EVAL_SEEDS:
+        w3, stat, comb = both_scores(s2, model, mean, std, alpha)
+        lab3 = labels_of(w3)
+        ringpat = {r["id"]: r["pattern"] for r in w3.rings}
+        sleepers = [a for a in w3.accounts if ringpat.get(w3.accounts[a]["ring"] or "") == "sleeper"]
+        row = {}
+        for name, sc, thr in (("static", stat, chosen_static), ("combined", comb, chosen)):
+            r = evaluate.at_threshold(sc, lab3, thr, w3.rings)
+            row[name] = {
+                "precision": r["precision"], "recall": r["recall"], "f1": r["f1"],
+                "rings_detected": r["rings_detected"], "rings_total": r["rings_total"],
+                "ap": evaluate.average_precision(sc, lab3),
+                "sleepers_caught": sum(1 for a in sleepers if sc[a] >= thr),
+                "sleepers_total": len(sleepers),
+            }
+        temp_rows.append(row)
+
+    def tmean(key, sub):
+        return round(sum(r[sub][key] for r in temp_rows) / len(temp_rows), 3)
+
+    data["metrics"]["temporal"] = {
+        "window_days": temporal.WINDOW_DAYS,
+        "checkpoints": temporal.CHECKPOINTS,
+        "threshold_static": round(chosen_static, 4),
+        "threshold_combined": round(chosen, 4),
+        "static": {k: tmean(k, "static") for k in ("precision", "recall", "f1", "ap", "rings_detected")},
+        "combined": {k: tmean(k, "combined") for k in ("precision", "recall", "f1", "ap", "rings_detected")},
+        "sleepers": {
+            "static": sum(r["static"]["sleepers_caught"] for r in temp_rows),
+            "combined": sum(r["combined"]["sleepers_caught"] for r in temp_rows),
+            "total": sum(r["static"]["sleepers_total"] for r in temp_rows),
+        },
+        "per_seed": temp_rows,
+        "note": "Static scores one 90-day window. Combined takes the higher of the static score and the peak "
+                "trailing-30-day score across checkpoints 30/45/60/75/90. Both thresholds are calibrated on "
+                "seeds 1-3; both columns are measured on the same held-out seeds.",
+    }
+    print("temporal: static P %.3f R %.3f | combined P %.3f R %.3f | sleepers %d/%d -> %d/%d" % (
+        data["metrics"]["temporal"]["static"]["precision"], data["metrics"]["temporal"]["static"]["recall"],
+        data["metrics"]["temporal"]["combined"]["precision"], data["metrics"]["temporal"]["combined"]["recall"],
+        data["metrics"]["temporal"]["sleepers"]["static"], data["metrics"]["temporal"]["sleepers"]["total"],
+        data["metrics"]["temporal"]["sleepers"]["combined"], data["metrics"]["temporal"]["sleepers"]["total"]))
+
+    # ---- feedback loop: dismissed cases go back in as hard negatives
+    dismissed = data["cases"]["dismissed_ids"]
+    if dismissed:
+        rows_fb, labels_fb = list(rows), list(labels)
+        for aid in dismissed:
+            r = score.standardize(feats[aid], mean, std)
+            for _ in range(4):          # a reviewed dismissal is strong evidence
+                rows_fb.append(r)
+                labels_fb.append(0)
+        model_fb = score.fit_logreg(rows_fb, labels_fb)
+        before, after = [], []
+        queue_thr = 0.5 * chosen
+        for s2 in EVAL_SEEDS:
+            if s2 == display_seed:
+                continue
+            w3, f3, _ = build(s2)
+            lab3 = labels_of(w3)
+            _, fin_b, _, _ = score_all(w3, f3, model, mean, std, alpha)
+            _, fin_a, _, _ = score_all(w3, f3, model_fb, mean, std, alpha)
+            for fin, bucket in ((fin_b, before), (fin_a, after)):
+                bucket.append(evaluate.at_threshold(fin, lab3, queue_thr, w3.rings))
+
+        def mean_of(rows_, key):
+            return round(sum(r[key] for r in rows_) / len(rows_), 3)
+
+        data["cases"]["feedback"] = {
+            "hard_negatives": len(dismissed),
+            "evaluated_on": [s for s in EVAL_SEEDS if s != display_seed],
+            "queue_threshold": round(queue_thr, 4),
+            "before": {k: mean_of(before, k) for k in ("precision", "recall", "f1", "fp")},
+            "after": {k: mean_of(after, k) for k in ("precision", "recall", "f1", "fp")},
+            "note": "Dismissed cases are added as labelled negatives (weight 4) and the model is refitted. "
+                    "Measured at the queue threshold on held-out seeds, excluding the display seed whose "
+                    "dismissals became the training data.",
+        }
+        print("feedback: %d hard negatives  P %.3f -> %.3f  R %.3f -> %.3f  FP %.1f -> %.1f" % (
+            len(dismissed),
+            data["cases"]["feedback"]["before"]["precision"], data["cases"]["feedback"]["after"]["precision"],
+            data["cases"]["feedback"]["before"]["recall"], data["cases"]["feedback"]["after"]["recall"],
+            data["cases"]["feedback"]["before"]["fp"], data["cases"]["feedback"]["after"]["fp"]))
+
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w") as fh:
         json.dump(data, fh, separators=(",", ":"))
@@ -369,10 +605,35 @@ def main():
         json.dump(data, fh, separators=(",", ":"))
         fh.write(";\n")
 
+    model_card = {
+        "model_version": ledger.MODEL_VERSION,
+        "feature_order": score.KEYS,
+        "mean": mean,
+        "std": std,
+        "weights": model["w"],
+        "bias": model["b"],
+        "alpha": alpha,
+        "threshold": chosen,
+        "calib_seeds": CALIB_SEEDS,
+        "eval_seeds": EVAL_SEEDS,
+        "trained_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    with open(os.path.join(args.results, "model.json"), "w") as fh:
+        json.dump(model_card, fh, indent=2)
+
     os.makedirs(args.results, exist_ok=True)
     with open(os.path.join(args.results, "metrics.json"), "w") as fh:
         json.dump({"meta": data["meta"], "held_out": data["metrics"]["held_out"],
-                   "ablations": ablations, "operating_point": at}, fh, indent=2)
+                   "ablations": ablations, "operating_point": at,
+                   "temporal": data["metrics"]["temporal"],
+                   "typology": data["typology"],
+                   "ledger": {"algorithm": data["ledger"]["algorithm"],
+                              "model_version": data["ledger"]["model_version"],
+                              "records": len(data["ledger"]["records"]),
+                              "verification": data["ledger"]["verification"]},
+                   "cases": {"summary": data["cases"]["summary"],
+                             "weekly": data["cases"].get("weekly"),
+                             "feedback": data["cases"].get("feedback")}}, fh, indent=2)
 
     print("\nheld-out operating point (seed %d, threshold %.3f)" % (display_seed, chosen))
     for k in ("precision", "recall", "f1", "fpr", "alerts_per_10k",
