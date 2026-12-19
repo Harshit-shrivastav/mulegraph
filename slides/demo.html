@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MuleGraph demos</title>
+<style>
+body{margin:0;background:#fafaf8;color:#14181f;font:14px/1.5 -apple-system,Segoe UI,Arial,sans-serif}
+.wrap{padding:26px 34px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{margin:0 0 16px;color:#77828f;font-size:13px}
+pre{background:#14181f;color:#e8eaed;border-radius:10px;padding:18px 20px;font:12px/1.55 "Courier New",monospace;
+    white-space:pre-wrap;margin:0}
+.tag{display:inline-block;font:11px/1 Arial;letter-spacing:.6px;text-transform:uppercase;color:#cf2e2e;margin:18px 0 8px}
+</style></head><body><div class="wrap">
+<h1>Two things an agent and a consortium each need</h1>
+<p class="sub">Output of <b>python3 -m service.agent_demo</b> and <b>python3 -m service.consortium_demo</b>, run against the same synthetic build.</p>
+<div class="tag" id="agent-tag">Agent over MCP</div>
+<pre id="agent">MuleGraph agent demo
+====================
+connected to mulegraph v1.0.0 over MCP; tools: list_alerts, explain_alert, verify_ledger, record_decision
+
+ledger verification: intact (59 records, head 1b4530fcffed...)
+
+alerts returned by the tool:
+  ACC-00984  score 1.0000  flagged    top reason: Fast cash-out (short hold)
+  ACC-00988  score 1.0000  flagged    top reason: Fast cash-out (short hold)
+  ACC-00990  score 1.0000  flagged    top reason: Active-day coverage
+
+agent -&gt; explain_alert(ACC-00984)
+  score 1.0, reason codes: FAST_HOLD, ACTIVE_DAYS, COUNTERPARTY_FOCUS, YOUNG, PASS_THROUGH, NETWORK
+  decision: CONFIRM
+  because: young account (27 days), money out within 91 minutes, layering signals FAST_HOLD, PASS_THROUGH
+  decision record #1 hash f2aaa7986d0af0b7...
+
+agent -&gt; explain_alert(ACC-00988)
+  score 1.0, reason codes: FAST_HOLD, ACTIVE_DAYS, COUNTERPARTY_FOCUS, YOUNG, BURST, NETWORK
+  decision: ESCALATE
+  because: over threshold (1.0 &gt;= 0.99) but evidence is mixed: hold time 161 minutes
+  decision record #3 hash 9d39d0d7595088de...
+
+agent -&gt; explain_alert(ACC-00990)
+  score 1.0, reason codes: ACTIVE_DAYS, COUNTERPARTY_FOCUS, CROSS_BANK, YOUNG, PASS_THROUGH, NETWORK
+  decision: ESCALATE
+  because: over threshold (1.0 &gt;= 0.99) but evidence is mixed: hold time 1891 minutes
+  decision record #9 hash a8069119bbdd673a...
+
+</pre>
+<div class="tag" id="cons-tag">Consortium payload</div>
+<pre id="cons">Consortium exchange demo
+========================
+Aranya Bank -&gt; Bharat Commercial Bank
+
+payload on the wire (6 records), exactly as sent:
+{
+  &quot;v&quot;: 1,
+  &quot;from&quot;: &quot;bank-a&quot;,
+  &quot;day&quot;: 86,
+  &quot;account_hash&quot;: &quot;f5b9ad6d71b1aa658b221c866087664b&quot;,
+  &quot;risk&quot;: &quot;0.97&quot;,
+  &quot;band&quot;: &quot;flagged&quot;,
+  &quot;cluster&quot;: &quot;C01&quot;,
+  &quot;signals&quot;: [
+    &quot;FAST_HOLD&quot;,
+    &quot;PASS_THROUGH&quot;,
+    &quot;YOUNG&quot;
+  ],
+  &quot;counterparty_hashes&quot;: [
+    &quot;3512c4c52c6287039603a242fa410e0b&quot;,
+    &quot;d5fa10baec1ffaa224d23307ef7e978f&quot;
+  ]
+}
+
+what crosses: account_hash, band, cluster, counterparty_hashes, day, from, risk, signals, v
+payload bytes: 1680
+contains an account id: False
+contains a bank name: False
+
+bank B matched 10 of its own accounts against the hashes:
+  3512c4c52c62... -&gt; ACC-00991  cluster C01  risk 0.97
+  d5fa10baec1f... -&gt; ACC-00102  cluster C01  risk 0.97
+  490b2a32901f... -&gt; ACC-00601  cluster C01  risk 0.97
+  2725bf8c0423... -&gt; ACC-00183  cluster C01  risk 0.97
+  868d5ba08d12... -&gt; ACC-00975  cluster C01  risk 0.97
+  11aea88cee88... -&gt; ACC-00109  cluster C01  risk 0.97
+  56dee492d716... -&gt; ACC-00637  cluster C01  risk 0.97
+  e36d99483b4c... -&gt; ACC-00983  cluster C01  risk 0.97
+  ea1a2e0ea8ef... -&gt; ACC-00179  cluster C01  risk 0.97
+  37bda06358bd... -&gt; ACC-00204  cluster C01  risk 0.97
+
+limitation: shared-salt hashes over guessable account numbers are open to a dictionary attack; production deployments use private set intersection or a trusted consortium node</pre>
+</div></body></html>
