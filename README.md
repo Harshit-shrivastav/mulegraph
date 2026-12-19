@@ -29,34 +29,35 @@ Five screens, all driven by one reproducible run:
 4. **Decision ledger.** Every decision as a SHA-256 hash chained through the previous record. Verify runs in the browser; a "tamper with one record" button edits a record in place and verification then fails at that record, not silently.
 5. **Detection metrics.** Precision, recall, F1, false positive rate, alerts per 10,000 accounts, the confusion matrix, the precision-recall curve, recall by planted pattern, the temporal before/after, typology accuracy, the held-out seed table, ablations, and the failure notes. Moving the threshold recomputes every number from the stored scores of the same run.
 
-## Results (held-out seeds 4-10, thresholds fixed on seeds 1-3)
+## Results (25 held-out seeds, thresholds fixed on seeds 1-3)
 
-The headline detector is the combined score: the higher of the static 90-day score and the peak trailing-30-day score across checkpoints at day 30, 45, 60, 75 and 90.
+The headline detector is the combined score: the higher of the static 90-day score and the peak trailing-30-day score across checkpoints at day 30, 45, 60, 75 and 90. Intervals are 95% t-intervals across the 25 held-out seeds (4-28).
 
-| Metric | Mean | Min | Max |
+| Metric | Mean ± 95% CI | Min | Max |
 | --- | --- | --- | --- |
-| Precision | 0.949 | 0.882 | 1.000 |
-| Recall | 0.961 | 0.900 | 1.000 |
-| F1 | 0.955 | 0.915 | 1.000 |
-| False positive rate | 0.30% | 0.00% | 0.80% |
-| Alerts per 10,000 accounts | 61 | 53 | 68 |
-| Rings detected (of 18) | 17.7 | 16 | 18 |
+| Precision | 95.7% ± 1.2 | 88.2% | 100.0% |
+| Recall | 95.4% ± 1.2 | 90.0% | 100.0% |
+| F1 | 0.955 ± 0.009 | 0.915 | 1.000 |
+| False positive rate | 0.30% ± 0.10 | 0.00% | 0.80% |
+| Rings detected (of 18) | 17.6 ± 0.3 | 16 | 18 |
 
-Average precision across the held-out seeds: **0.981**. On the display seed (4) the operating point is precision 0.949, recall 0.918: 56 true positives, 3 false positives, 5 false negatives.
+Average precision across the held-out seeds: **0.983**. On the display seed (4) the operating point is precision 0.949, recall 0.918: 56 true positives, 3 false positives, 5 false negatives.
 
 The model, the feature scaler and the operating threshold are fitted only on seeds 1, 2 and 3. Every number above comes from a seed the model never saw.
 
+**Scale check.** The same pipeline at 4.5x the size, 4,666 accounts and 72 planted rings, refitted on calibration seeds at that size: precision 0.943, recall 0.955, 71 of 72 rings found, 64 traced end to end, in about three minutes on one CPU core (`results/scale.json`).
+
 ## Where it fails
 
-The misses are the interesting part, and they are in the app. These are the three weakest patterns, aggregated over all seven held-out seeds:
+The misses are the interesting part, and they are in the app. These are the three weakest patterns, aggregated over every planted ring in all 25 held-out seeds:
 
-- **dormant burst**: 25 of 35 caught (71%).
-- **sleeper**: 21 of 24 caught (88%).
-- **structuring**: 110 of 113 caught (97%).
+- **dormant burst**: 97 of 125 caught (78%).
+- **sleeper**: 66 of 77 caught (86%).
+- **chain**: 197 of 207 caught (95%).
 
 - **Collection agents and business correspondents** are the main false positives: many payers in, most of the money out within a day, sometimes in slices just under the reporting line. They are legitimate, and the only thing that separates them is tenure, steady cadence and KYC, not structure.
 
-Network propagation (one hop of volume-weighted neighbour risk) does not improve F1 at this operating point on held-out seeds (0.962 with, 0.962 without) and slightly hurts average precision (0.990 vs 0.991). It raises the ranking of layer-2 accounts but also lifts legitimate accounts that touch one mule. It is left switched on because the reason codes are more useful with it, and reported honestly because the ablation says so.
+Network propagation (one hop of volume-weighted neighbour risk) does not move F1 on held-out seeds (0.963 with, 0.963 without) and average precision moves 0.001; dropping the device-sharing feature costs 0.004 of F1. It raises the ranking of layer-2 accounts but also lifts legitimate accounts that touch one mule. It is left switched on because the reason codes are more useful with it, and reported honestly because the ablation says so.
 
 ## Built for 2027
 
@@ -64,15 +65,15 @@ The 2027 framing is sourced, not decorative: EU AI Act Article 19 requires high-
 
 | Addition | What it does | Measured |
 | --- | --- | --- |
-| Temporal model | scores five trailing-30-day windows and takes the peak, so a ring that wakes up and goes quiet is not averaged away | sleepers caught 21 of 24 vs 10 of 24 static; precision 0.949 vs 0.974; recall 0.961 vs 0.954 |
-| Reviewer loop | dismissals return as labelled negatives; the queue is recalibrated weekly | precision 0.889 to 0.992 over four weeks at held-out thresholds |
-| Typology matching | each detected ring becomes one embedding, matched by cosine similarity to prototypes built on seeds 1-3 | top-1 54.8%, top-3 87.3% over 126 rings |
+| Temporal model | scores five trailing-30-day windows and takes the peak, so a ring that wakes up and goes quiet is not averaged away | sleepers caught 66 of 77 vs 35 of 77 static; precision 0.957 vs 0.974; recall 0.954 vs 0.953 |
+| Reviewer loop | dismissals return as labelled negatives; the queue is recalibrated weekly | precision 0.889 to 0.992 over four weeks; one refit on all 56 dismissals moves precision 0.864 to 0.873 and false positives 9.7 to 8.9 per seed |
+| Typology matching | two descriptions per ring, ten behavioural features and a structural role embedding, matched by cosine to prototypes from seeds 1-3 | ten features alone top-1 56.2%, embedding alone 71.1%, mixed at 0.50: **top-1 81.8%, top-3 97.6%** over 450 rings |
 | Consortium payload | banks exchange hashed accounts, risk band, cluster id and reason codes, never account ids | 10 of 10 counterparties matched at the receiving bank, 1,680 bytes |
 | Agent interface | HTTP API plus an MCP server exposing list_alerts, explain_alert, verify_ledger and record_decision | `python3 -m service.agent_demo` |
 | Decision ledger | every decision hashed and chained; the app re-verifies the chain in the browser | 59 records, chain intact |
 | Case flow | confirm, dismiss, escalate, appeal; an appeal reopens the case and keeps both records | 242 queued, 89 confirmed, 56 dismissed, 97 escalated, 0 dismissed cases were in fact mules |
 
-Two of these are honest washes and are reported that way. Refitting once on all 56 dismissals at a fixed queue threshold moved precision from 0.861 to 0.858 (false positives 10.2 to 10.3 per seed), so the weekly gain in the table above comes mostly from the threshold moving with the evidence rather than the weights changing. And the combined temporal score needs a much higher threshold (0.986 against 0.750), which costs 2.5 points of precision to buy 0.7 points of recall.
+The honest readings: the single refit on all 56 dismissals now shows a small gain (precision 0.864 to 0.873, false positives 9.7 to 8.9 per seed) rather than the wash it looked like on seven seeds, and it is still much smaller than the weekly table, which gets most of its improvement from the threshold moving with the evidence. And the combined temporal score needs a much higher threshold (0.986 against 0.750), which costs 2.5 points of precision to buy 0.7 points of recall.
 
 ## How it works
 
