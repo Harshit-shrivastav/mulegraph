@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuleGraph - cross-bank mule network detection</title>
+<meta name="description" content="Synthetic cross-bank transaction graph, risk scoring with reason codes, and measured precision, recall and false positives against planted ground truth.">
+<script>window.addEventListener("error",function(e){document.title="ERR "+e.message+" @ "+(e.filename||"").split("/").pop()+":"+e.lineno;});</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">M</div>
+    <div>MuleGraph<small>Cross-bank mule network detection</small></div>
+  </div>
+  <span class="sim">Simulation data</span>
+  <div class="meta" id="runmeta"></div>
+</header>
+
+<nav class="tabs">
+  <a href="#/network" data-view="network">Network</a>
+  <a href="#/account" data-view="account">Account drill-down</a>
+  <a href="#/metrics" data-view="metrics">Detection metrics</a>
+</nav>
+
+<main>
+  <!-- ---------------------------------------------------------- network -->
+  <section id="view-network" class="view">
+    <div class="network-row">
+      <div class="graphwrap">
+        <svg id="graph" viewBox="-105 -105 210 210" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="Transaction graph of synthetic bank accounts"></svg>
+        <div class="graph-hud">
+          <button class="chip on" id="chip-clusters">Detected clusters</button>
+          <button class="chip" id="chip-truth">Planted ground truth</button>
+          <button class="chip" id="chip-all">Whole consortium</button>
+        </div>
+        <div class="graph-legend">
+          <span><i class="dot" style="background:#cf2e2e"></i>flagged</span>
+          <span><i class="dot" style="background:#d97b16"></i>watchlist</span>
+          <span><i class="dot" style="background:#b9c0c9"></i>clean</span>
+          <span><i class="dot" style="background:#2c7a5b"></i>planted label</span>
+        </div>
+        <div class="tip" id="tip"></div>
+      </div>
+
+      <div class="row">
+        <div class="card">
+          <h2>Clusters at the operating point</h2>
+          <div class="body" style="padding:4px 12px">
+            <ul class="clusters" id="clusterlist"></ul>
+          </div>
+        </div>
+        <div class="card">
+          <h2>View</h2>
+          <div class="body ctrl">
+            <label>Alert threshold <b id="thr-label">0.67</b></label>
+            <input type="range" id="thr" min="0" max="59" step="1" value="0">
+            <div class="hint" id="thr-hint"></div>
+            <label style="margin-top:6px">Bank</label>
+            <select id="bank-filter"><option value="">All banks</option></select>
+            <div class="hint" style="margin-top:8px">
+              Node size is transaction volume, colour is risk. Click any account to open its drill-down.
+              Scroll to zoom, drag to pan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- account -->
+  <section id="view-account" class="view">
+    <div class="account-grid">
+      <div>
+        <div class="card">
+          <div class="body" style="padding:10px">
+            <input type="search" id="acct-search" placeholder="Search account id, e.g. ACC-01031">
+            <select id="acct-select" style="margin-top:8px"></select>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px"><div id="acct-card"></div></div>
+      </div>
+      <div>
+        <div class="card">
+          <h2>Why this score</h2>
+          <div class="body" id="acct-reasons"></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h2>Money movement</h2>
+          <div class="body" style="padding:0" id="acct-txns"></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h2>Counterparties</h2>
+          <div class="body" style="padding:0" id="acct-neigh"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- metrics -->
+  <section id="view-metrics" class="view">
+    <div class="metrics-grid" id="stat-cards"></div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>Threshold</h2>
+        <div class="body">
+          <label class="hint" for="mthr">Operating point, chosen on calibration seeds 1-3, measured on seed <span id="mseed"></span></label>
+          <input type="range" id="mthr" min="0" max="59" step="1" style="width:100%; accent-color:#14181f; margin-top:8px">
+          <div class="hint" id="mthr-hint" style="margin-top:6px"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Confusion matrix</h2>
+        <div class="body"><div class="cm" id="confusion"></div></div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>Precision-recall curve</h2>
+        <div class="body"><svg id="prcurve" viewBox="0 0 360 260" style="width:100%; height:auto"></svg></div>
+      </div>
+      <div class="card">
+        <h2>Recall by planted pattern</h2>
+        <div class="body" id="patterns"></div>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:14px">
+      <div class="card">
+        <h2>Where it fails</h2>
+        <div class="body"><ul class="notes" id="failure"></ul></div>
+      </div>
+      <div class="card">
+        <h2>Held-out seeds and ablations</h2>
+        <div class="body" style="padding:0" id="heldout"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>Reproduce these numbers</h2>
+      <div class="body">
+        <p class="hint" style="margin:0 0 8px">
+          Everything on this page is produced by the pipeline in <code>pipeline/</code>, not typed by hand.
+          The generator, featuriser, model and metrics are deterministic: the same seed gives the same graph and the same numbers.
+        </p>
+        <pre class="mono" style="margin:0; background:#f6f7f8; padding:12px; border-radius:6px; overflow:auto">python3 -m pipeline.run            # rebuild docs/data.json + results/metrics.json
+python3 -m pipeline.run --seed 4   # one seed, metrics printed to the terminal
+python3 -m unittest discover -s tests -v</pre>
+      </div>
+    </div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/network.js"></script>
+<script src="js/account.js"></script>
+<script src="js/metrics.js"></script>
+</body>
+</html>
