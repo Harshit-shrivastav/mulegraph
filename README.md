@@ -16,7 +16,7 @@ Live demo: https://harshit-shrivastav.github.io/mulegraph/
 | --- | --- |
 | Working app | https://harshit-shrivastav.github.io/mulegraph/ (served from `docs/`) |
 | Deck, 14 slides | `slides/MuleGraph-FIN06.pptx` (PDF render in `slides/MuleGraph-FIN06.pdf`) |
-| Walkthrough video, 75 s | `slides/MuleGraph-walkthrough.mp4` |
+| Walkthrough video, 63 s | `slides/MuleGraph-walkthrough.mp4` |
 | Reproducible numbers | `results/metrics.json`, rebuilt by `python3 -m pipeline.run` |
 
 ## What the app does
