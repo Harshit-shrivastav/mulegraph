@@ -1,7 +1,7 @@
 {
   "meta": {
     "seed": 4,
-    "generated_at": "2026-12-19T05:21:47Z",
+    "generated_at": "2026-12-19T05:52:42Z",
     "window_days": 90,
     "banks": [
       "Aranya Bank",
@@ -15,8 +15,8 @@
     "n_txns": 27319,
     "n_rings": 18,
     "n_planted": 61,
-    "alpha": 0.7,
-    "threshold": 0.6704,
+    "alpha": 0.8,
+    "threshold": 0.9857,
     "calib_seeds": [
       1,
       2,
@@ -50,53 +50,53 @@
       10
     ],
     "precision": {
-      "mean": 0.961,
-      "min": 0.924,
-      "max": 0.985
+      "mean": 0.949,
+      "min": 0.882,
+      "max": 1.0
     },
     "recall": {
-      "mean": 0.96,
-      "min": 0.934,
-      "max": 0.986
+      "mean": 0.961,
+      "min": 0.9,
+      "max": 1.0
     },
     "f1": {
-      "mean": 0.96,
-      "min": 0.944,
-      "max": 0.979
+      "mean": 0.955,
+      "min": 0.915,
+      "max": 1.0
     },
     "fpr": {
       "mean": 0.003,
-      "min": 0.001,
-      "max": 0.005
+      "min": 0.0,
+      "max": 0.008
     },
     "alerts_per_10k": {
-      "mean": 60.286,
+      "mean": 61.1,
       "min": 52.6,
-      "max": 68.1
+      "max": 68.3
     },
     "rings_detected": {
-      "mean": 17.0,
+      "mean": 17.714,
       "min": 16,
       "max": 18
     },
     "rings_fully_traced": {
-      "mean": 16.429,
-      "min": 16,
-      "max": 17
+      "mean": 16.571,
+      "min": 15,
+      "max": 18
     },
-    "ap_mean": 0.9902,
+    "ap_mean": 0.9812,
     "per_seed": [
       {
-        "threshold": 0.6704,
-        "tp": 57,
-        "fp": 1,
-        "fn": 4,
-        "tn": 972,
-        "precision": 0.9828,
-        "recall": 0.9344,
-        "f1": 0.958,
-        "fpr": 0.001,
-        "alerts_per_10k": 56.1,
+        "threshold": 0.9857,
+        "tp": 56,
+        "fp": 3,
+        "fn": 5,
+        "tn": 970,
+        "precision": 0.9492,
+        "recall": 0.918,
+        "f1": 0.9333,
+        "fpr": 0.0031,
+        "alerts_per_10k": 57.1,
         "rings_detected": 16,
         "rings_total": 18,
         "rings_fully_traced": 16,
@@ -117,71 +117,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 6,
+            "caught": 3,
             "planted": 6,
-            "recall": 1.0
-          },
-          "fan_in_chain": {
-            "caught": 6,
-            "planted": 6,
-            "recall": 1.0
-          },
-          "fan_out_cashout": {
-            "caught": 2,
-            "planted": 2,
-            "recall": 1.0
-          },
-          "sleeper": {
-            "caught": 1,
-            "planted": 3,
-            "recall": 0.333
-          },
-          "small_chain": {
-            "caught": 2,
-            "planted": 4,
             "recall": 0.5
-          },
-          "structuring": {
-            "caught": 16,
-            "planted": 16,
-            "recall": 1.0
-          }
-        }
-      },
-      {
-        "threshold": 0.6704,
-        "tp": 58,
-        "fp": 2,
-        "fn": 2,
-        "tn": 971,
-        "precision": 0.9667,
-        "recall": 0.9667,
-        "f1": 0.9667,
-        "fpr": 0.0021,
-        "alerts_per_10k": 58.1,
-        "rings_detected": 17,
-        "rings_total": 18,
-        "rings_fully_traced": 17,
-        "pattern_recall": {
-          "chain": {
-            "caught": 7,
-            "planted": 7,
-            "recall": 1.0
-          },
-          "cross_bank_layering": {
-            "caught": 10,
-            "planted": 10,
-            "recall": 1.0
-          },
-          "cycle": {
-            "caught": 8,
-            "planted": 8,
-            "recall": 1.0
-          },
-          "dormant_burst": {
-            "caught": 5,
-            "planted": 5,
-            "recall": 1.0
           },
           "fan_in_chain": {
             "caught": 6,
@@ -204,24 +142,86 @@
             "recall": 1.0
           },
           "structuring": {
-            "caught": 15,
-            "planted": 15,
+            "caught": 16,
+            "planted": 16,
             "recall": 1.0
           }
         }
       },
       {
-        "threshold": 0.6704,
-        "tp": 60,
-        "fp": 3,
-        "fn": 3,
-        "tn": 970,
-        "precision": 0.9524,
-        "recall": 0.9524,
-        "f1": 0.9524,
-        "fpr": 0.0031,
+        "threshold": 0.9857,
+        "tp": 54,
+        "fp": 4,
+        "fn": 6,
+        "tn": 969,
+        "precision": 0.931,
+        "recall": 0.9,
+        "f1": 0.9153,
+        "fpr": 0.0041,
+        "alerts_per_10k": 56.1,
+        "rings_detected": 18,
+        "rings_total": 18,
+        "rings_fully_traced": 15,
+        "pattern_recall": {
+          "chain": {
+            "caught": 7,
+            "planted": 7,
+            "recall": 1.0
+          },
+          "cross_bank_layering": {
+            "caught": 9,
+            "planted": 10,
+            "recall": 0.9
+          },
+          "cycle": {
+            "caught": 8,
+            "planted": 8,
+            "recall": 1.0
+          },
+          "dormant_burst": {
+            "caught": 3,
+            "planted": 5,
+            "recall": 0.6
+          },
+          "fan_in_chain": {
+            "caught": 6,
+            "planted": 6,
+            "recall": 1.0
+          },
+          "fan_out_cashout": {
+            "caught": 2,
+            "planted": 2,
+            "recall": 1.0
+          },
+          "sleeper": {
+            "caught": 3,
+            "planted": 3,
+            "recall": 1.0
+          },
+          "small_chain": {
+            "caught": 4,
+            "planted": 4,
+            "recall": 1.0
+          },
+          "structuring": {
+            "caught": 12,
+            "planted": 15,
+            "recall": 0.8
+          }
+        }
+      },
+      {
+        "threshold": 0.9857,
+        "tp": 61,
+        "fp": 2,
+        "fn": 2,
+        "tn": 971,
+        "precision": 0.9683,
+        "recall": 0.9683,
+        "f1": 0.9683,
+        "fpr": 0.0021,
         "alerts_per_10k": 60.8,
-        "rings_detected": 17,
+        "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 16,
         "pattern_recall": {
@@ -241,9 +241,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 4,
+            "caught": 3,
             "planted": 4,
-            "recall": 1.0
+            "recall": 0.75
           },
           "fan_in_chain": {
             "caught": 6,
@@ -256,14 +256,14 @@
             "recall": 1.0
           },
           "sleeper": {
-            "caught": 2,
-            "planted": 4,
-            "recall": 0.5
-          },
-          "small_chain": {
             "caught": 3,
             "planted": 4,
             "recall": 0.75
+          },
+          "small_chain": {
+            "caught": 4,
+            "planted": 4,
+            "recall": 1.0
           },
           "structuring": {
             "caught": 16,
@@ -273,19 +273,19 @@
         }
       },
       {
-        "threshold": 0.6704,
-        "tp": 64,
-        "fp": 1,
-        "fn": 3,
-        "tn": 972,
-        "precision": 0.9846,
-        "recall": 0.9552,
-        "f1": 0.9697,
-        "fpr": 0.001,
-        "alerts_per_10k": 62.5,
-        "rings_detected": 17,
+        "threshold": 0.9857,
+        "tp": 67,
+        "fp": 4,
+        "fn": 0,
+        "tn": 969,
+        "precision": 0.9437,
+        "recall": 1.0,
+        "f1": 0.971,
+        "fpr": 0.0041,
+        "alerts_per_10k": 68.3,
+        "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 18,
         "pattern_recall": {
           "chain": {
             "caught": 10,
@@ -318,9 +318,9 @@
             "recall": 1.0
           },
           "sleeper": {
-            "caught": 1,
+            "caught": 4,
             "planted": 4,
-            "recall": 0.25
+            "recall": 1.0
           },
           "small_chain": {
             "caught": 4,
@@ -335,19 +335,19 @@
         }
       },
       {
-        "threshold": 0.6704,
-        "tp": 51,
-        "fp": 3,
-        "fn": 3,
-        "tn": 970,
-        "precision": 0.9444,
-        "recall": 0.9444,
-        "f1": 0.9444,
-        "fpr": 0.0031,
+        "threshold": 0.9857,
+        "tp": 54,
+        "fp": 0,
+        "fn": 0,
+        "tn": 973,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
         "alerts_per_10k": 52.6,
-        "rings_detected": 17,
+        "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 16,
+        "rings_fully_traced": 18,
         "pattern_recall": {
           "chain": {
             "caught": 6,
@@ -380,14 +380,14 @@
             "recall": 1.0
           },
           "sleeper": {
-            "caught": 2,
+            "caught": 4,
             "planted": 4,
-            "recall": 0.5
+            "recall": 1.0
           },
           "small_chain": {
-            "caught": 3,
+            "caught": 4,
             "planted": 4,
-            "recall": 0.75
+            "recall": 1.0
           },
           "structuring": {
             "caught": 12,
@@ -397,19 +397,19 @@
         }
       },
       {
-        "threshold": 0.6704,
-        "tp": 69,
+        "threshold": 0.9857,
+        "tp": 68,
         "fp": 2,
-        "fn": 1,
+        "fn": 2,
         "tn": 971,
-        "precision": 0.9718,
-        "recall": 0.9857,
-        "f1": 0.9787,
+        "precision": 0.9714,
+        "recall": 0.9714,
+        "f1": 0.9714,
         "fpr": 0.0021,
-        "alerts_per_10k": 68.1,
+        "alerts_per_10k": 67.1,
         "rings_detected": 18,
         "rings_total": 18,
-        "rings_fully_traced": 17,
+        "rings_fully_traced": 16,
         "pattern_recall": {
           "chain": {
             "caught": 10,
@@ -427,9 +427,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 5,
+            "caught": 3,
             "planted": 5,
-            "recall": 1.0
+            "recall": 0.6
           },
           "fan_in_chain": {
             "caught": 6,
@@ -447,9 +447,9 @@
             "recall": 1.0
           },
           "small_chain": {
-            "caught": 3,
+            "caught": 4,
             "planted": 4,
-            "recall": 0.75
+            "recall": 1.0
           },
           "structuring": {
             "caught": 19,
@@ -459,17 +459,17 @@
         }
       },
       {
-        "threshold": 0.6704,
-        "tp": 61,
-        "fp": 5,
-        "fn": 1,
-        "tn": 968,
-        "precision": 0.9242,
-        "recall": 0.9839,
-        "f1": 0.9531,
-        "fpr": 0.0051,
-        "alerts_per_10k": 63.8,
-        "rings_detected": 17,
+        "threshold": 0.9857,
+        "tp": 60,
+        "fp": 8,
+        "fn": 2,
+        "tn": 965,
+        "precision": 0.8824,
+        "recall": 0.9677,
+        "f1": 0.9231,
+        "fpr": 0.0082,
+        "alerts_per_10k": 65.7,
+        "rings_detected": 18,
         "rings_total": 18,
         "rings_fully_traced": 17,
         "pattern_recall": {
@@ -489,9 +489,9 @@
             "recall": 1.0
           },
           "dormant_burst": {
-            "caught": 5,
+            "caught": 3,
             "planted": 5,
-            "recall": 1.0
+            "recall": 0.6
           },
           "fan_in_chain": {
             "caught": 6,
@@ -504,9 +504,9 @@
             "recall": 1.0
           },
           "sleeper": {
-            "caught": 1,
+            "caught": 2,
             "planted": 2,
-            "recall": 0.5
+            "recall": 1.0
           },
           "small_chain": {
             "caught": 4,
@@ -524,9 +524,9 @@
   },
   "ablations": {
     "full": {
-      "precision": 0.968,
-      "recall": 0.956,
-      "f1": 0.962,
+      "precision": 0.99,
+      "recall": 0.941,
+      "f1": 0.964,
       "ap": 0.99
     },
     "no_propagation": {
@@ -536,23 +536,23 @@
       "ap": 0.991
     },
     "no_device_feature": {
-      "precision": 0.982,
-      "recall": 0.949,
-      "f1": 0.965,
+      "precision": 0.981,
+      "recall": 0.942,
+      "f1": 0.961,
       "ap": 0.985
     }
   },
   "operating_point": {
-    "threshold": 0.6704,
-    "tp": 57,
-    "fp": 1,
-    "fn": 4,
-    "tn": 972,
-    "precision": 0.9828,
-    "recall": 0.9344,
-    "f1": 0.958,
-    "fpr": 0.001,
-    "alerts_per_10k": 56.1,
+    "threshold": 0.9857,
+    "tp": 56,
+    "fp": 3,
+    "fn": 5,
+    "tn": 970,
+    "precision": 0.9492,
+    "recall": 0.918,
+    "f1": 0.9333,
+    "fpr": 0.0031,
+    "alerts_per_10k": 57.1,
     "rings_detected": 16,
     "rings_total": 18,
     "rings_fully_traced": 16,
@@ -573,9 +573,9 @@
         "recall": 1.0
       },
       "dormant_burst": {
-        "caught": 6,
+        "caught": 3,
         "planted": 6,
-        "recall": 1.0
+        "recall": 0.5
       },
       "fan_in_chain": {
         "caught": 6,
@@ -593,15 +593,367 @@
         "recall": 0.333
       },
       "small_chain": {
-        "caught": 2,
+        "caught": 4,
         "planted": 4,
-        "recall": 0.5
+        "recall": 1.0
       },
       "structuring": {
         "caught": 16,
         "planted": 16,
         "recall": 1.0
       }
+    }
+  },
+  "temporal": {
+    "window_days": 30,
+    "checkpoints": [
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "threshold_static": 0.7499,
+    "threshold_combined": 0.9857,
+    "static": {
+      "precision": 0.974,
+      "recall": 0.954,
+      "f1": 0.964,
+      "ap": 0.99,
+      "rings_detected": 16.571
+    },
+    "combined": {
+      "precision": 0.949,
+      "recall": 0.961,
+      "f1": 0.955,
+      "ap": 0.981,
+      "rings_detected": 17.714
+    },
+    "sleepers": {
+      "static": 10,
+      "combined": 21,
+      "total": 24
+    },
+    "per_seed": [
+      {
+        "static": {
+          "precision": 0.9828,
+          "recall": 0.9344,
+          "f1": 0.958,
+          "rings_detected": 16,
+          "rings_total": 18,
+          "ap": 0.9716,
+          "sleepers_caught": 1,
+          "sleepers_total": 3
+        },
+        "combined": {
+          "precision": 0.9492,
+          "recall": 0.918,
+          "f1": 0.9333,
+          "rings_detected": 16,
+          "rings_total": 18,
+          "ap": 0.9713,
+          "sleepers_caught": 1,
+          "sleepers_total": 3
+        }
+      },
+      {
+        "static": {
+          "precision": 0.9831,
+          "recall": 0.9667,
+          "f1": 0.9748,
+          "rings_detected": 17,
+          "rings_total": 18,
+          "ap": 0.9906,
+          "sleepers_caught": 1,
+          "sleepers_total": 3
+        },
+        "combined": {
+          "precision": 0.931,
+          "recall": 0.9,
+          "f1": 0.9153,
+          "rings_detected": 18,
+          "rings_total": 18,
+          "ap": 0.9804,
+          "sleepers_caught": 3,
+          "sleepers_total": 3
+        }
+      },
+      {
+        "static": {
+          "precision": 0.9524,
+          "recall": 0.9524,
+          "f1": 0.9524,
+          "rings_detected": 17,
+          "rings_total": 18,
+          "ap": 0.993,
+          "sleepers_caught": 2,
+          "sleepers_total": 4
+        },
+        "combined": {
+          "precision": 0.9683,
+          "recall": 0.9683,
+          "f1": 0.9683,
+          "rings_detected": 18,
+          "rings_total": 18,
+          "ap": 0.9683,
+          "sleepers_caught": 3,
+          "sleepers_total": 4
+        }
+      },
+      {
+        "static": {
+          "precision": 0.9844,
+          "recall": 0.9403,
+          "f1": 0.9618,
+          "rings_detected": 16,
+          "rings_total": 18,
+          "ap": 0.992,
+          "sleepers_caught": 0,
+          "sleepers_total": 4
+        },
+        "combined": {
+          "precision": 0.9437,
+          "recall": 1.0,
+          "f1": 0.971,
+          "rings_detected": 18,
+          "rings_total": 18,
+          "ap": 0.991,
+          "sleepers_caught": 4,
+          "sleepers_total": 4
+        }
+      },
+      {
+        "static": {
+          "precision": 0.9623,
+          "recall": 0.9444,
+          "f1": 0.9533,
+          "rings_detected": 17,
+          "rings_total": 18,
+          "ap": 0.992,
+          "sleepers_caught": 2,
+          "sleepers_total": 4
+        },
+        "combined": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "rings_detected": 18,
+          "rings_total": 18,
+          "ap": 1.0,
+          "sleepers_caught": 4,
+          "sleepers_total": 4
+        }
+      },
+      {
+        "static": {
+          "precision": 0.9855,
+          "recall": 0.9714,
+          "f1": 0.9784,
+          "rings_detected": 17,
+          "rings_total": 18,
+          "ap": 0.9986,
+          "sleepers_caught": 4,
+          "sleepers_total": 4
+        },
+        "combined": {
+          "precision": 0.9714,
+          "recall": 0.9714,
+          "f1": 0.9714,
+          "rings_detected": 18,
+          "rings_total": 18,
+          "ap": 0.9848,
+          "sleepers_caught": 4,
+          "sleepers_total": 4
+        }
+      },
+      {
+        "static": {
+          "precision": 0.9677,
+          "recall": 0.9677,
+          "f1": 0.9677,
+          "rings_detected": 16,
+          "rings_total": 18,
+          "ap": 0.991,
+          "sleepers_caught": 0,
+          "sleepers_total": 2
+        },
+        "combined": {
+          "precision": 0.8824,
+          "recall": 0.9677,
+          "f1": 0.9231,
+          "rings_detected": 18,
+          "rings_total": 18,
+          "ap": 0.9728,
+          "sleepers_caught": 2,
+          "sleepers_total": 2
+        }
+      }
+    ],
+    "note": "Static scores one 90-day window. Combined takes the higher of the static score and the peak trailing-30-day score across checkpoints 30/45/60/75/90. Both thresholds are calibrated on seeds 1-3; both columns are measured on the same held-out seeds."
+  },
+  "typology": {
+    "prototypes": {
+      "chain": 10,
+      "fan_in_chain": 10,
+      "fan_out_cashout": 10,
+      "cycle": 10,
+      "structuring": 10,
+      "cross_bank_layering": 10,
+      "dormant_burst": 10,
+      "sleeper": 10,
+      "small_chain": 10
+    },
+    "prototype_count": 9,
+    "held_out": {
+      "rings": 126,
+      "top1": 0.548,
+      "top3": 0.873,
+      "per_pattern": {
+        "chain": {
+          "correct": 1,
+          "rings": 14
+        },
+        "cross_bank_layering": {
+          "correct": 7,
+          "rings": 14
+        },
+        "cycle": {
+          "correct": 14,
+          "rings": 14
+        },
+        "dormant_burst": {
+          "correct": 9,
+          "rings": 14
+        },
+        "fan_in_chain": {
+          "correct": 0,
+          "rings": 14
+        },
+        "fan_out_cashout": {
+          "correct": 14,
+          "rings": 14
+        },
+        "sleeper": {
+          "correct": 9,
+          "rings": 14
+        },
+        "small_chain": {
+          "correct": 4,
+          "rings": 14
+        },
+        "structuring": {
+          "correct": 11,
+          "rings": 14
+        }
+      },
+      "most_confused_with": {
+        "chain": "fan_in_chain",
+        "fan_in_chain": "small_chain",
+        "cross_bank_layering": "fan_in_chain",
+        "dormant_burst": "small_chain",
+        "small_chain": "dormant_burst",
+        "structuring": "chain",
+        "sleeper": "dormant_burst"
+      }
+    },
+    "note": "Prototypes are centroids of ring vectors from seeds 1-3. Accuracy is measured on every planted ring in seeds 4-10, including the rings the detector missed."
+  },
+  "ledger": {
+    "algorithm": "sha256 over canonical JSON, chained through prev",
+    "model_version": "mulegraph-1.0",
+    "records": 59,
+    "verification": {
+      "ok": true,
+      "broken_at": null,
+      "reason": null,
+      "checked": 59
+    }
+  },
+  "cases": {
+    "summary": {
+      "total": 242,
+      "confirmed": 89,
+      "dismissed": 56,
+      "escalated": 97,
+      "dismissed_that_were_mules": 0,
+      "confirmed_that_were_clean": 35,
+      "policy": "reviewer uses reason codes, account type, tenure and settlement cadence; ground truth is never read"
+    },
+    "weekly": {
+      "weeks": [
+        {
+          "week": 1,
+          "decisions": 60,
+          "dismissed": 17,
+          "hard_negatives_cumulative": 17,
+          "threshold": 0.5496,
+          "precision": 0.889,
+          "recall": 0.968,
+          "f1": 0.926
+        },
+        {
+          "week": 2,
+          "decisions": 60,
+          "dismissed": 21,
+          "hard_negatives_cumulative": 38,
+          "threshold": 0.7255,
+          "precision": 0.968,
+          "recall": 0.96,
+          "f1": 0.964
+        },
+        {
+          "week": 3,
+          "decisions": 60,
+          "dismissed": 17,
+          "hard_negatives_cumulative": 55,
+          "threshold": 0.9201,
+          "precision": 1.0,
+          "recall": 0.943,
+          "f1": 0.971
+        },
+        {
+          "week": 4,
+          "decisions": 62,
+          "dismissed": 1,
+          "hard_negatives_cumulative": 56,
+          "threshold": 0.8217,
+          "precision": 0.992,
+          "recall": 0.96,
+          "f1": 0.975
+        }
+      ],
+      "evaluated_on": [
+        5,
+        6
+      ],
+      "target_precision": 0.9,
+      "note": "Each week adds that week's dismissals to the training set as hard negatives, refits, and re-picks the threshold on a calibration seed for a 0.90 precision target. Precision and recall are measured on two held-out seeds at that week's threshold."
+    },
+    "feedback": {
+      "hard_negatives": 56,
+      "evaluated_on": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "queue_threshold": 0.4929,
+      "before": {
+        "precision": 0.861,
+        "recall": 0.975,
+        "f1": 0.914,
+        "fp": 10.167
+      },
+      "after": {
+        "precision": 0.858,
+        "recall": 0.975,
+        "f1": 0.913,
+        "fp": 10.333
+      },
+      "note": "Dismissed cases are added as labelled negatives (weight 4) and the model is refitted. Measured at the queue threshold on held-out seeds, excluding the display seed whose dismissals became the training data."
     }
   }
 }
