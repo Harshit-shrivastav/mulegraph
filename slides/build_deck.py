@@ -47,6 +47,11 @@ def scale_check():
 SCALE_CHECK = scale_check()
 
 
+def app_data():
+    with open(os.path.join(ROOT, "docs", "data.json")) as fh:
+        return json.load(fh)
+
+
 def slide(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     bg = s.shapes.add_shape(1, 0, 0, Inches(W), Inches(H))
@@ -132,6 +137,8 @@ def footer(s, txt):
 # ------------------------------------------------------------------ slides
 def build():
     m = metrics()
+    global AD
+    AD = app_data()
     ho = m["held_out"]
     at = m["operating_point"]
     ap = m["meta"] and ho["ap_mean"]
@@ -472,7 +479,7 @@ def build():
          "the first version of this failed for exactly that reason.", {"size": 12.5, "color": INK2, "space_after": 10}),
         ("Cost: a max over five windows shifts the score distribution, so the combined threshold has to "
          "sit at %.3f against %.3f for the static score. That trade is %.1f points of precision for %.1f "
-         "points of recall and %d more sleeper rings."
+         "points of recall and %d more sleeper accounts."
          % (tp["threshold_combined"], tp["threshold_static"],
             (tp["static"]["precision"] - tp["combined"]["precision"]) * 100,
             (tp["combined"]["recall"] - tp["static"]["recall"]) * 100,
@@ -590,8 +597,10 @@ def build():
         ("COUNTERPARTY_FOCUS, YOUNG, PASS_THROUGH", {"size": 11, "font": "Courier New", "color": INK2, "space_after": 4}),
         ("decision CONFIRM  because: young account (27", {"size": 11, "font": "Courier New", "color": INK2}),
         ("days), money out within 91 minutes, layering", {"size": 11, "font": "Courier New", "color": INK2, "space_after": 6}),
-        ("record #1  hash f2aaa7986d0af0b7...", {"size": 11, "font": "Courier New", "color": INK2, "space_after": 12}),
-        ("ledger verification: intact (59 records)", {"size": 11, "bold": True, "font": "Courier New"}),
+        ("record #1  hash " + AD["ledger"]["records"][0]["hash"][:16] + "...",
+         {"size": 11, "font": "Courier New", "color": INK2, "space_after": 12}),
+        ("ledger verification: intact (%d records)" % len(AD["ledger"]["records"]),
+         {"size": 11, "bold": True, "font": "Courier New"}),
     ])
     footer(s, "Run it: python3 -m service.agent_demo  \u00b7  MCP adoption context: Stacklok, State of MCP in Software 2026")
     notes(s, "This is the piece a 2027 buyer would actually integrate. The agent gets the reasons, not just "
