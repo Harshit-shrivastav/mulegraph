@@ -178,7 +178,10 @@
     document.getElementById("heldout").innerHTML = heldOut();
     document.getElementById("mthr-hint").innerHTML =
       "threshold <b>" + thr.toFixed(2) + "</b> \u00b7 " + (row.tp + row.fp) + " alerts across " +
-      App.n(D.meta.n_accounts) + " accounts (" + row.alerts_per_10k + " per 10k)";
+      App.n(D.meta.n_accounts) + " accounts (" + row.alerts_per_10k + " per 10k)" +
+      "<br>calibrated operating point <b>" + D.meta.threshold.toFixed(3) + "</b>. The slider moves in " +
+      D.metrics.sweep.length + " stored points from the same run, so it lands on the nearest one: " +
+      "the deck quotes the calibrated point, this screen quotes the point you are on.";
   }
 
   slider.addEventListener("input", () => {
